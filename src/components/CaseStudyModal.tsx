@@ -1,17 +1,34 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ArrowUpRight, CheckCircle2, Clock, Sparkles } from "lucide-react";
+import {
+  X,
+  ArrowUpRight,
+  CheckCircle2,
+  Clock,
+  Sparkles,
+  AlertCircle,
+  ExternalLink,
+  Code2,
+  Figma,
+  Video,
+} from "lucide-react";
 import type { ProjectCaseStudy } from "../types/portfolio";
-import ProjectMockup from "./ProjectMockup";
+import { sanitizeSafeHref } from "../lib/urlSafety";
+import ProjectGallery from "./ProjectGallery";
 
 interface CaseStudyModalProps {
   project: ProjectCaseStudy | null;
   onClose: () => void;
+  isAdmin?: boolean;
 }
 
 type ModalTab = "story" | "architecture" | "decisions";
 
-export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
+export default function CaseStudyModal({
+  project,
+  onClose,
+  isAdmin = false,
+}: CaseStudyModalProps) {
   const [activeTab, setActiveTab] = useState<ModalTab>("story");
 
   useEffect(() => {
@@ -26,6 +43,35 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
   }, [project, onClose]);
+
+  const buildValidatedLinks = (p: ProjectCaseStudy) => {
+    const collected: Array<{ label: string; url: string; kind: "live" | "secondary" | "prototype" | "video" | "repo" }> = [];
+    const seen = new Set<string>();
+
+    const pushIfValid = (
+      rawUrl: string | undefined,
+      label: string,
+      kind: "live" | "secondary" | "prototype" | "video" | "repo"
+    ) => {
+      const safe = sanitizeSafeHref(rawUrl);
+      if (safe && !seen.has(safe)) {
+        seen.add(safe);
+        collected.push({ label, url: safe, kind });
+      }
+    };
+
+    pushIfValid(p.liveUrl, p.secondaryUrl ? "Open New Platform (.ng)" : "Visit Live Product", "live");
+    pushIfValid(p.secondaryUrl, "Original Platform (.com)", "secondary");
+    pushIfValid(p.prototypeUrl, "Interactive Prototype", "prototype");
+    pushIfValid(p.videoUrl, "Walkthrough Video", "video");
+    pushIfValid(p.repoUrl, "Source Repository", "repo");
+
+    for (const link of p.links || []) {
+      pushIfValid(link.url, link.label, "live");
+    }
+
+    return collected;
+  };
 
   return (
     <AnimatePresence>
@@ -48,17 +94,33 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Modal Sticky Header */}
+            {/* Sticky Header */}
             <div className="sticky top-0 z-10 flex items-start justify-between gap-4 p-6 border-b border-stone-200 dark:border-zinc-800 bg-[#FAF8F5]/95 dark:bg-[#0D1015]/95 backdrop-blur-md">
               <div className="space-y-1.5 min-w-0">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-mono-nums text-[#525866] dark:text-zinc-400">
                   <span>{project.category}</span>
                   <span aria-hidden="true">·</span>
-                  <span className="font-semibold text-[#1D4ED8] dark:text-blue-400">
-                    {project.status}
+                  <span
+                    className={`font-semibold ${
+                      project.status === "Live"
+                        ? "text-emerald-700 dark:text-emerald-400"
+                        : project.status === "In Development"
+                          ? "text-[#1D4ED8] dark:text-blue-400"
+                          : "text-amber-700 dark:text-amber-400"
+                    }`}
+                  >
+                    {project.id === "dwellingly"
+                      ? "Live (Active Development)"
+                      : project.status}
                   </span>
                   <span aria-hidden="true">·</span>
                   <span>{project.year}</span>
+                  {project.verificationTier && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span>{project.verificationTier}</span>
+                    </>
+                  )}
                 </div>
                 <h2
                   id="case-study-title"
@@ -81,8 +143,33 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
 
             {/* Modal Body */}
             <div className="p-6 space-y-6">
-              {/* Interactive Mockup Preview */}
-              <ProjectMockup type={project.mockupType} />
+              {/* Disclaimer / Visual Identity Notices when applicable */}
+              {(project.disclaimerNote || project.visualIdentityNote) && (
+                <div className="p-3.5 rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#11141A] text-xs space-y-1">
+                  {project.disclaimerNote && (
+                    <p className="font-semibold text-amber-800 dark:text-amber-300">
+                      {project.disclaimerNote}
+                    </p>
+                  )}
+                  {project.visualIdentityNote && (
+                    <p className="text-[#525866] dark:text-zinc-300">
+                      <span className="font-semibold text-[#111315] dark:text-white">
+                        Visual Direction:
+                      </span>{" "}
+                      {project.visualIdentityNote}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {/* Dynamic Gallery or Conceptual Mockup */}
+              <ProjectGallery
+                gallery={project.gallery || []}
+                layoutStyle={project.layoutStyle || "hero-split"}
+                mockupType={project.mockupType}
+                projectTitle={project.title}
+                isAdmin={isAdmin}
+              />
 
               {/* Role & Technologies Metadata Row */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4 border-y border-stone-200 dark:border-zinc-800 text-xs">
@@ -99,7 +186,7 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
                     Technologies &amp; Stack
                   </span>
                   <span className="text-[#111315] dark:text-zinc-200 leading-relaxed">
-                    {project.technologies.join(" · ")}
+                    {(project.technologies || []).join(" · ")}
                   </span>
                 </div>
               </div>
@@ -109,7 +196,10 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
                 {(
                   [
                     { id: "story", label: "Overview & Problem" },
-                    { id: "architecture", label: "Design & Feature Status" },
+                    {
+                      id: "architecture",
+                      label: project.uxDetails ? "UX Process & Status" : "Design & Feature Status",
+                    },
                     { id: "decisions", label: "Tradeoffs & Lessons" },
                   ] as const
                 ).map((tab) => (
@@ -170,6 +260,64 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
                     <p className="text-[#525866] dark:text-zinc-300">{project.designApproach}</p>
                   </div>
 
+                  {/* Structured UX Case Study Details if UX/UI Prototype */}
+                  {project.uxDetails && (
+                    <div className="p-5 rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#11141A] space-y-4">
+                      <h4 className="font-display font-semibold text-sm text-[#1D4ED8] dark:text-blue-400">
+                        UX Research, Flow &amp; Responsive Decisions
+                      </h4>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <div className="space-y-1">
+                          <div className="font-semibold text-[#111315] dark:text-white">
+                            Design Challenge
+                          </div>
+                          <p className="text-[#525866] dark:text-zinc-300">
+                            {project.uxDetails.designChallenge}
+                          </p>
+                        </div>
+                        <div className="space-y-1">
+                          <div className="font-semibold text-[#111315] dark:text-white">
+                            User Journey &amp; Flow
+                          </div>
+                          <p className="text-[#525866] dark:text-zinc-300">
+                            {project.uxDetails.userJourney}
+                          </p>
+                        </div>
+                        <div className="space-y-1">
+                          <div className="font-semibold text-[#111315] dark:text-white">
+                            Design Objectives
+                          </div>
+                          <ul className="list-disc pl-4 space-y-1 text-[#525866] dark:text-zinc-300">
+                            {project.uxDetails.designObjectives.map((obj) => (
+                              <li key={obj}>{obj}</li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div className="space-y-1">
+                          <div className="font-semibold text-[#111315] dark:text-white">
+                            Wireframes &amp; Desktop/Mobile Strategy
+                          </div>
+                          <p className="text-[#525866] dark:text-zinc-300">
+                            {project.uxDetails.wireframesNote}{" "}
+                            {project.uxDetails.desktopMobileNote}
+                          </p>
+                        </div>
+                      </div>
+                      {project.uxDetails.designDecisions.length > 0 && (
+                        <div className="pt-3 border-t border-stone-200 dark:border-zinc-800 text-xs space-y-1">
+                          <div className="font-semibold text-[#111315] dark:text-white">
+                            Key Design Decisions
+                          </div>
+                          <ul className="list-disc pl-4 space-y-1 text-[#525866] dark:text-zinc-300">
+                            {project.uxDetails.designDecisions.map((dec) => (
+                              <li key={dec}>{dec}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#11141A] space-y-2.5">
                       <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
@@ -177,7 +325,7 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
                         <span>Implemented / Verified</span>
                       </div>
                       <ul className="space-y-2 text-xs text-[#525866] dark:text-zinc-300 list-disc pl-4">
-                        {project.keyFeatures.implemented.map((item) => (
+                        {(project.keyFeatures?.implemented || []).map((item) => (
                           <li key={item}>{item}</li>
                         ))}
                       </ul>
@@ -189,7 +337,7 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
                         <span>In Active Development</span>
                       </div>
                       <ul className="space-y-2 text-xs text-[#525866] dark:text-zinc-300 list-disc pl-4">
-                        {project.keyFeatures.developing.map((item) => (
+                        {(project.keyFeatures?.developing || []).map((item) => (
                           <li key={item}>{item}</li>
                         ))}
                       </ul>
@@ -201,7 +349,7 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
                         <span>Planned Roadmap</span>
                       </div>
                       <ul className="space-y-2 text-xs text-[#525866] dark:text-zinc-300 list-disc pl-4">
-                        {project.keyFeatures.planned.map((item) => (
+                        {(project.keyFeatures?.planned || []).map((item) => (
                           <li key={item}>{item}</li>
                         ))}
                       </ul>
@@ -217,7 +365,7 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
                       Challenges Encountered
                     </h3>
                     <ul className="space-y-2 text-[#525866] dark:text-zinc-300 list-disc pl-4">
-                      {project.challenges.map((c) => (
+                      {(project.challenges || []).map((c) => (
                         <li key={c}>{c}</li>
                       ))}
                     </ul>
@@ -228,7 +376,7 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
                       Key Decisions &amp; Trade-offs
                     </h3>
                     <ul className="space-y-2 text-[#525866] dark:text-zinc-300 list-disc pl-4">
-                      {project.tradeoffs.map((t) => (
+                      {(project.tradeoffs || []).map((t) => (
                         <li key={t}>{t}</li>
                       ))}
                     </ul>
@@ -239,7 +387,7 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
                       What I Learned
                     </h3>
                     <ul className="space-y-2 text-[#525866] dark:text-zinc-300 list-disc pl-4">
-                      {project.lessonsLearned.map((l) => (
+                      {(project.lessonsLearned || []).map((l) => (
                         <li key={l}>{l}</li>
                       ))}
                     </ul>
@@ -250,7 +398,7 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
                       Future Improvements
                     </h3>
                     <ul className="space-y-2 text-[#525866] dark:text-zinc-300 list-disc pl-4">
-                      {project.futureImprovements.map((f) => (
+                      {(project.futureImprovements || []).map((f) => (
                         <li key={f}>{f}</li>
                       ))}
                     </ul>
@@ -258,23 +406,51 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
                 </div>
               )}
 
+              {/* Verification Checklist Notice (visible cleanly for transparency/admin) */}
+              {project.missingVerificationItems && project.missingVerificationItems.length > 0 && (
+                <div className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#11141A] text-xs space-y-1.5">
+                  <div className="inline-flex items-center gap-1.5 font-semibold text-[#525866] dark:text-zinc-300">
+                    <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                    <span>Portfolio Verification Status</span>
+                  </div>
+                  <ul className="list-disc pl-5 text-[#525866] dark:text-zinc-400 space-y-0.5">
+                    {project.missingVerificationItems.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
               {/* Footer Links Row */}
               <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-stone-200 dark:border-zinc-800">
                 <span className="text-xs text-[#525866] dark:text-zinc-400">
-                  {project.isConceptualMockup && project.links.length === 0
-                    ? "Visual preview above is a conceptual architecture mockup; source demo links pending public release."
-                    : "Honest development status documented above."}
+                  {project.gallery && project.gallery.length > 0
+                    ? "Verified product screenshots attached."
+                    : "Visual preview above is a conceptual visualization until live screenshots are uploaded."}
                 </span>
 
-                <div className="flex items-center gap-3">
-                  {project.links.map((link) => (
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {buildValidatedLinks(project).map((link) => (
                     <a
-                      key={link.url}
+                      key={`${link.kind}-${link.url}`}
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap shrink-0"
+                      className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                        link.kind === "live"
+                          ? "text-white bg-[#1D4ED8] hover:bg-[#1E40AF]"
+                          : "text-[#111315] dark:text-zinc-100 border border-stone-300 dark:border-zinc-700 hover:border-[#1D4ED8]"
+                      }`}
                     >
+                      {link.kind === "prototype" ? (
+                        <Figma className="w-3.5 h-3.5" />
+                      ) : link.kind === "video" ? (
+                        <Video className="w-3.5 h-3.5" />
+                      ) : link.kind === "repo" ? (
+                        <Code2 className="w-3.5 h-3.5" />
+                      ) : (
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      )}
                       <span>{link.label}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>

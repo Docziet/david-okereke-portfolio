@@ -1,0 +1,332 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedEmail() && (
+        request.auth.token.email == 'docziet@gmail.com' ||
+        request.auth.token.email == 'jambyte.app@gmail.com'
+      );
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedEmail() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidPortfolioProject(data) {
+      return data.keys().hasAll([
+          'id', 'title', 'portfolioSection', 'category', 'status',
+          'publishState', 'featured', 'summary', 'authorUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'title', 'subtitle', 'portfolioSection', 'category', 'status',
+          'publishState', 'featured', 'year', 'role', 'summary', 'liveUrl',
+          'secondaryUrl', 'prototypeUrl', 'videoUrl', 'repoUrl', 'layoutStyle',
+          'technologies', 'gallery', 'caseStudy', 'authorUid', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isBoundedString(data.title, 1, 180)
+        && data.portfolioSection in ['live', 'under-development', 'business-infra', 'ux-prototype', 'concept']
+        && isBoundedString(data.category, 1, 120)
+        && data.status in ['Live', 'In Development', 'Prototype', 'Research Completed', 'Concept']
+        && data.publishState in ['published', 'draft']
+        && data.featured is bool
+        && isBoundedString(data.summary, 1, 1200)
+        && data.authorUid == request.auth.uid
+        && (!('subtitle' in data) || isBoundedString(data.subtitle, 0, 300))
+        && (!('year' in data) || isBoundedString(data.year, 0, 40))
+        && (!('role' in data) || isBoundedString(data.role, 0, 200))
+        && (!('liveUrl' in data) || isBoundedString(data.liveUrl, 0, 500))
+        && (!('secondaryUrl' in data) || isBoundedString(data.secondaryUrl, 0, 500))
+        && (!('prototypeUrl' in data) || isBoundedString(data.prototypeUrl, 0, 500))
+        && (!('videoUrl' in data) || isBoundedString(data.videoUrl, 0, 500))
+        && (!('repoUrl' in data) || isBoundedString(data.repoUrl, 0, 500))
+        && (!('layoutStyle' in data) || data.layoutStyle in ['hero-split', 'laptop-mobile', 'before-after', 'editorial-gallery'])
+        && (!('technologies' in data) || (data.technologies is list && data.technologies.size() <= 20 && (data.technologies.size() == 0 || data.technologies[0] is string)))
+        && (!('gallery' in data) || (data.gallery is list && data.gallery.size() <= 20 && (data.gallery.size() == 0 || data.gallery[0] is map)))
+        && (!('caseStudy' in data) || data.caseStudy is map);
+    }
+
+    function isValidResearchItem(data) {
+      return data.keys().hasAll([
+          'id', 'title', 'category', 'status', 'publishState',
+          'isPrivate', 'plainSummary', 'authorUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'title', 'category', 'classification', 'academicInstitution',
+          'department', 'qualification', 'courseCode', 'authors', 'supervisor',
+          'lecturer', 'myContribution', 'completionDate', 'status', 'publishState',
+          'isPrivate', 'verificationTier', 'abstract', 'plainSummary',
+          'researchProblem', 'objectives', 'methodology', 'tools',
+          'keyFindings', 'contribution', 'driveUrl', 'authorUid', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isBoundedString(data.title, 1, 300)
+        && isBoundedString(data.category, 1, 120)
+        && data.status in ['Research Completed', 'In Progress', 'Awaiting Publication', 'Draft']
+        && data.publishState in ['published', 'draft']
+        && data.isPrivate is bool
+        && isBoundedString(data.plainSummary, 1, 1500)
+        && data.authorUid == request.auth.uid
+        && (!('classification' in data) || isBoundedString(data.classification, 0, 160))
+        && (!('academicInstitution' in data) || isBoundedString(data.academicInstitution, 0, 200))
+        && (!('department' in data) || isBoundedString(data.department, 0, 200))
+        && (!('qualification' in data) || isBoundedString(data.qualification, 0, 180))
+        && (!('courseCode' in data) || isBoundedString(data.courseCode, 0, 40))
+        && (!('authors' in data) || isBoundedString(data.authors, 0, 300))
+        && (!('supervisor' in data) || isBoundedString(data.supervisor, 0, 200))
+        && (!('lecturer' in data) || isBoundedString(data.lecturer, 0, 200))
+        && (!('myContribution' in data) || isBoundedString(data.myContribution, 0, 800))
+        && (!('completionDate' in data) || isBoundedString(data.completionDate, 0, 80))
+        && (!('verificationTier' in data) || isBoundedString(data.verificationTier, 0, 80))
+        && (!('abstract' in data) || isBoundedString(data.abstract, 0, 4000))
+        && (!('researchProblem' in data) || isBoundedString(data.researchProblem, 0, 2000))
+        && (!('methodology' in data) || isBoundedString(data.methodology, 0, 2500))
+        && (!('contribution' in data) || isBoundedString(data.contribution, 0, 2000))
+        && (!('driveUrl' in data) || isBoundedString(data.driveUrl, 0, 500))
+        && (!('objectives' in data) || (data.objectives is list && data.objectives.size() <= 15 && (data.objectives.size() == 0 || data.objectives[0] is string)))
+        && (!('tools' in data) || (data.tools is list && data.tools.size() <= 20 && (data.tools.size() == 0 || data.tools[0] is string)))
+        && (!('keyFindings' in data) || (data.keyFindings is list && data.keyFindings.size() <= 15 && (data.keyFindings.size() == 0 || data.keyFindings[0] is string)));
+    }
+
+    function isValidCertificationItem(data) {
+      return data.keys().hasAll([
+          'id', 'title', 'issuer', 'status', 'domain',
+          'publishState', 'authorUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'title', 'issuer', 'year', 'status', 'domain',
+          'publishState', 'imageUrl', 'credentialUrl', 'description',
+          'authorUid', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isBoundedString(data.title, 1, 240)
+        && isBoundedString(data.issuer, 1, 160)
+        && data.status in ['Completed', 'In Progress']
+        && data.domain in ['AI & Data', 'Design & Product', 'Software & Web', 'Systems & Security']
+        && data.publishState in ['published', 'draft']
+        && data.authorUid == request.auth.uid
+        && (!('year' in data) || isBoundedString(data.year, 0, 60))
+        && (!('imageUrl' in data) || isBoundedString(data.imageUrl, 0, 500))
+        && (!('credentialUrl' in data) || isBoundedString(data.credentialUrl, 0, 500))
+        && (!('description' in data) || isBoundedString(data.description, 0, 800));
+    }
+
+    function isValidPortfolioProfile(data) {
+      return data.keys().hasAll(['fullName', 'tagline', 'subheadline', 'authorUid', 'updatedAt'])
+        && data.keys().hasOnly([
+          'fullName', 'tagline', 'subheadline', 'bioPrimary', 'bioSecondary',
+          'location', 'availability', 'authorUid', 'updatedAt'
+        ])
+        && isBoundedString(data.fullName, 1, 160)
+        && isBoundedString(data.tagline, 1, 300)
+        && isBoundedString(data.subheadline, 1, 800)
+        && data.authorUid == request.auth.uid
+        && (!('bioPrimary' in data) || isBoundedString(data.bioPrimary, 0, 2500))
+        && (!('bioSecondary' in data) || isBoundedString(data.bioSecondary, 0, 2500))
+        && (!('location' in data) || isBoundedString(data.location, 0, 160))
+        && (!('availability' in data) || isBoundedString(data.availability, 0, 240));
+    }
+
+    function isValidPortfolioInsight(data) {
+      return data.keys().hasAll(['id', 'title', 'kind', 'publishState', 'body', 'authorUid', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id', 'title', 'kind', 'publishState', 'summary', 'body', 'tags',
+          'authorUid', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isBoundedString(data.title, 1, 240)
+        && data.kind in ['Article', 'Project Update', 'LinkedIn Draft', 'AI Review']
+        && data.publishState in ['published', 'draft']
+        && isBoundedString(data.body, 1, 8000)
+        && data.authorUid == request.auth.uid
+        && (!('summary' in data) || isBoundedString(data.summary, 0, 600))
+        && (!('tags' in data) || (data.tags is list && data.tags.size() <= 12 && (data.tags.size() == 0 || data.tags[0] is string)));
+    }
+
+    function isValidAdminAccount(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'role', 'createdAt'])
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && (data.email == 'docziet@gmail.com' || data.email == 'jambyte.app@gmail.com')
+        && data.role == 'admin';
+    }
+
+    // Startup connection check document
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // Portfolio projects & UX case studies
+    match /portfolio_projects/{projectId} {
+      allow get: if isValidId(projectId) && (existing().publishState == 'published' || isAdmin());
+      allow list: if resource.data.publishState == 'published' || isBootstrappedAdmin();
+      allow create: if isAdmin()
+        && isValidId(projectId)
+        && incoming().id == projectId
+        && isValidPortfolioProject(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(projectId)
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && isValidPortfolioProject(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'subtitle', 'portfolioSection', 'category', 'status',
+          'publishState', 'featured', 'year', 'role', 'summary', 'liveUrl',
+          'secondaryUrl', 'prototypeUrl', 'videoUrl', 'repoUrl', 'layoutStyle',
+          'technologies', 'gallery', 'caseStudy', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(projectId);
+    }
+
+    // Academic research & publications
+    match /research_items/{researchId} {
+      allow get: if isValidId(researchId) && ((existing().publishState == 'published' && existing().isPrivate == false) || isAdmin());
+      allow list: if (resource.data.publishState == 'published' && resource.data.isPrivate == false) || isBootstrappedAdmin();
+      allow create: if isAdmin()
+        && isValidId(researchId)
+        && incoming().id == researchId
+        && isValidResearchItem(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(researchId)
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && isValidResearchItem(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'category', 'classification', 'academicInstitution', 'department',
+          'qualification', 'courseCode', 'authors', 'supervisor', 'lecturer',
+          'myContribution', 'completionDate', 'status', 'publishState', 'isPrivate',
+          'verificationTier', 'abstract', 'plainSummary', 'researchProblem',
+          'objectives', 'methodology', 'tools', 'keyFindings', 'contribution',
+          'driveUrl', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(researchId);
+    }
+
+    // Portfolio certifications
+    match /portfolio_certifications/{certId} {
+      allow get: if isValidId(certId) && (existing().publishState == 'published' || isAdmin());
+      allow list: if resource.data.publishState == 'published' || isBootstrappedAdmin();
+      allow create: if isAdmin()
+        && isValidId(certId)
+        && incoming().id == certId
+        && isValidCertificationItem(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(certId)
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && isValidCertificationItem(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'issuer', 'year', 'status', 'domain', 'publishState',
+          'imageUrl', 'credentialUrl', 'description', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(certId);
+    }
+
+    // Editable portfolio profile (public read on 'main')
+    match /portfolio_profile/{profileId} {
+      allow get: if profileId == 'main';
+      allow list: if false;
+      allow create: if isAdmin()
+        && profileId == 'main'
+        && isValidPortfolioProfile(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && profileId == 'main'
+        && incoming().authorUid == existing().authorUid
+        && incoming().updatedAt == request.time
+        && isValidPortfolioProfile(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'fullName', 'tagline', 'subheadline', 'bioPrimary', 'bioSecondary',
+          'location', 'availability', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // Insights, project updates & LinkedIn drafts
+    match /ai_insights/{insightId} {
+      allow get: if isValidId(insightId) && (existing().publishState == 'published' || isAdmin());
+      allow list: if resource.data.publishState == 'published' || isBootstrappedAdmin();
+      allow create: if isAdmin()
+        && isValidId(insightId)
+        && incoming().id == insightId
+        && isValidPortfolioInsight(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(insightId)
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && isValidPortfolioInsight(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'kind', 'publishState', 'summary', 'body', 'tags', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(insightId);
+    }
+
+    // Bootstrapped admin account registry
+    match /admins/{userId} {
+      allow get: if isSignedIn() && request.auth.uid == userId;
+      allow list: if false;
+      allow create: if isBootstrappedAdmin()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidAdminAccount(incoming(), userId)
+        && incoming().createdAt == request.time;
+      allow update: if isBootstrappedAdmin()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && isValidAdminAccount(incoming(), userId);
+      allow delete: if false;
+    }
+  }
+}

@@ -1,7 +1,12 @@
 import { motion } from "framer-motion";
 import { ASSETS, PROFILE, TESTIMONIALS } from "../data/portfolioData";
+import type { EditableProfileData } from "../types/portfolio";
 
-export default function AboutSection() {
+interface AboutSectionProps {
+  profileData: EditableProfileData;
+}
+
+export default function AboutSection({ profileData }: AboutSectionProps) {
   return (
     <section
       id="about"
@@ -25,29 +30,10 @@ export default function AboutSection() {
             </h2>
 
             <div className="space-y-4 text-base text-[#525866] dark:text-zinc-300 leading-relaxed max-w-[68ch]">
-              <p>
-                My path in technology did not begin inside an abstract textbook—it started by solving
-                real everyday problems. While earning my Bachelor of Technology in Computer Science at
-                the Federal University of Technology, Akure (graduating with a{" "}
-                <strong className="font-semibold text-[#111315] dark:text-white">
-                  4.32 / 5.00 CGPA, Second Class Upper
-                </strong>
-                ), I founded <strong className="font-semibold text-[#111315] dark:text-white">Datamesolution Technologies</strong>,
-                turning campus connectivity friction into a multi-service digital platform serving
-                thousands of Nigerian users.
-              </p>
-              <p>
-                Across teaching over 700 participants during my NYSC service at Brainbench, mentoring
-                100+ aspiring developers and 3MTT fellows at Kinplus Technologies, and now pursuing an{" "}
-                <strong className="font-semibold text-[#111315] dark:text-white">
-                  M.Tech in Information Technology
-                </strong>{" "}
-                focused on agentic AI systems, I approach engineering as service: understand people
-                deeply, design clear interfaces, and build software that genuinely helps.
-              </p>
+              <p>{profileData.bioPrimary}</p>
+              <p>{profileData.bioSecondary}</p>
             </div>
 
-            {/* Guiding Scripture / Work Ethic Pull Quote (no thick left bar) */}
             <blockquote className="py-5 my-6 border-y border-stone-200 dark:border-zinc-800">
               <p className="font-display text-lg md:text-xl italic text-[#111315] dark:text-zinc-100 leading-relaxed">
                 &ldquo;{PROFILE.faithQuotes.work.text}&rdquo;
@@ -114,17 +100,15 @@ export default function AboutSection() {
               applied AI research.
             </p>
 
-            {/* Honest Technical Positioning Box */}
             <div className="p-5 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[#FAF8F5] dark:bg-[#11141A] space-y-2">
               <div className="text-xs font-mono-nums font-semibold text-[#1D4ED8] dark:text-blue-400">
-                Candid Proficiency Note
+                Candid Engineering Positioning
               </div>
               <p className="text-xs leading-relaxed text-[#525866] dark:text-zinc-300">
-                I believe credibility beats exaggeration. My immediate engineering strength is
-                translating user-centered product designs into clean HTML, CSS, JavaScript, and React
-                interfaces—backed by 4+ years of real product leadership and teaching. Alongside this,
-                I am actively deepening Python, FastAPI, and agentic AI engineering through Jambyte,
-                SkillPath AI, and my M.Tech thesis.
+                My immediate professional entry point is Frontend &amp; Product Engineering—shipping
+                clean, responsive React and TypeScript interfaces informed by Figma UX discipline. In
+                parallel, I am building toward AI Engineering and predictive data systems through
+                Jambyte, Datamesolution Finance, Python training, and M.Tech research.
               </p>
             </div>
           </motion.div>

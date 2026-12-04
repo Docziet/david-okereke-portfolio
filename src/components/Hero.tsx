@@ -1,12 +1,16 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, FileText, Moon, Sun, MapPin } from "lucide-react";
+import { ArrowRight, FileText, Moon, Sun, MapPin, Briefcase, MessageSquare } from "lucide-react";
 import { ASSETS, PROFILE } from "../data/portfolioData";
+import type { EditableProfileData } from "../types/portfolio";
 
 interface HeroProps {
   theme: "light" | "dark";
+  profileData: EditableProfileData;
   onToggleTheme: () => void;
   onOpenCV: () => void;
+  onOpenRecruiter: () => void;
+  onOpenAskDavid: () => void;
 }
 
 const PORTRAITS = [
@@ -30,7 +34,14 @@ const PORTRAITS = [
   },
 ];
 
-export default function Hero({ theme, onToggleTheme, onOpenCV }: HeroProps) {
+export default function Hero({
+  theme,
+  profileData,
+  onToggleTheme,
+  onOpenCV,
+  onOpenRecruiter,
+  onOpenAskDavid,
+}: HeroProps) {
   const [selectedPortrait, setSelectedPortrait] = useState(0);
   const currentPortrait = PORTRAITS[selectedPortrait];
 
@@ -40,35 +51,46 @@ export default function Hero({ theme, onToggleTheme, onOpenCV }: HeroProps) {
       className="border-b border-stone-200 dark:border-zinc-800 bg-[#FAF8F5] dark:bg-[#090B0E]"
     >
       <div className="max-w-[1200px] mx-auto px-6 pt-8 pb-16 lg:pt-12 lg:pb-20">
-        {/* Operational Utility Strip (Location, Availability, Theme Control) */}
+        {/* Operational Utility Strip */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-8 mb-10 border-b border-stone-200/80 dark:border-zinc-800/80 text-xs text-[#525866] dark:text-zinc-400">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="inline-flex items-center gap-1.5 font-medium text-[#111315] dark:text-zinc-200">
               <MapPin className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-blue-400" />
-              {PROFILE.location}
+              {profileData.location}
             </span>
             <span aria-hidden="true">·</span>
-            <span>{PROFILE.availability}</span>
+            <span>{profileData.availability}</span>
           </div>
 
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#11141A] text-[#111315] dark:text-zinc-200 hover:border-stone-300 dark:hover:border-zinc-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-          >
-            {theme === "dark" ? (
-              <>
-                <Sun className="w-3.5 h-3.5 text-amber-400" />
-                <span>Light Surface</span>
-              </>
-            ) : (
-              <>
-                <Moon className="w-3.5 h-3.5 text-[#1D4ED8]" />
-                <span>Dark Surface</span>
-              </>
-            )}
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onOpenRecruiter}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#11141A] text-[#111315] dark:text-zinc-200 hover:border-[#1D4ED8] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <Briefcase className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-blue-400" />
+              <span>Recruiter View</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#11141A] text-[#111315] dark:text-zinc-200 hover:border-stone-300 dark:hover:border-zinc-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              {theme === "dark" ? (
+                <>
+                  <Sun className="w-3.5 h-3.5 text-amber-400" />
+                  <span>Light</span>
+                </>
+              ) : (
+                <>
+                  <Moon className="w-3.5 h-3.5 text-[#1D4ED8]" />
+                  <span>Dark</span>
+                </>
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Split-Screen Editorial Hero */}
@@ -82,7 +104,7 @@ export default function Hero({ theme, onToggleTheme, onOpenCV }: HeroProps) {
           >
             <div>
               <p className="text-xs font-medium tracking-wider text-[#1D4ED8] dark:text-blue-400 mb-4">
-                Frontend Engineering · Product Design · Applied AI
+                Frontend Engineering · Product Design · Applied AI · Research
               </p>
 
               <h1
@@ -92,12 +114,12 @@ export default function Hero({ theme, onToggleTheme, onOpenCV }: HeroProps) {
                   textWrap: "balance",
                 }}
               >
-                {PROFILE.tagline}
+                {profileData.tagline}
               </h1>
 
               <p className="text-base md:text-lg text-[#525866] dark:text-zinc-300 leading-relaxed max-w-[65ch] mb-8">
-                I&apos;m <strong className="font-semibold text-[#111315] dark:text-white">{PROFILE.fullName}</strong> —{" "}
-                {PROFILE.subheadline}
+                I&apos;m <strong className="font-semibold text-[#111315] dark:text-white">{profileData.fullName}</strong> —{" "}
+                {profileData.subheadline}
               </p>
 
               {/* Primary & Secondary Actions */}
@@ -106,25 +128,27 @@ export default function Hero({ theme, onToggleTheme, onOpenCV }: HeroProps) {
                   href="#projects"
                   className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-blue-600 dark:hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
                 >
-                  <span>Explore Selected Work</span>
+                  <span>Explore Live Work</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
 
                 <button
                   type="button"
+                  onClick={onOpenAskDavid}
+                  className="inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold text-[#111315] dark:text-zinc-100 bg-white dark:bg-[#11141A] border border-stone-300 dark:border-zinc-700 hover:border-[#1D4ED8] dark:hover:border-blue-500 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[44px]"
+                >
+                  <MessageSquare className="w-4 h-4 text-[#1D4ED8] dark:text-blue-400" />
+                  <span>Ask David&apos;s Portfolio</span>
+                </button>
+
+                <button
+                  type="button"
                   onClick={onOpenCV}
-                  className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-[#111315] dark:text-zinc-100 bg-white dark:bg-[#11141A] border border-stone-300 dark:border-zinc-700 hover:border-[#1D4ED8] dark:hover:border-blue-500 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[44px]"
+                  className="inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold text-[#525866] dark:text-zinc-200 hover:text-[#111315] dark:hover:text-white underline underline-offset-4 decoration-stone-300 dark:decoration-zinc-700 cursor-pointer whitespace-nowrap shrink-0 min-h-[44px]"
                 >
                   <FileText className="w-4 h-4 text-[#1D4ED8] dark:text-blue-400" />
                   <span>Visual &amp; ATS CV</span>
                 </button>
-
-                <a
-                  href="#contact"
-                  className="inline-flex items-center px-4 py-3 text-sm font-medium text-[#525866] dark:text-zinc-300 hover:text-[#111315] dark:hover:text-white underline underline-offset-4 decoration-stone-300 dark:decoration-zinc-700 whitespace-nowrap shrink-0 min-h-[44px]"
-                >
-                  Let&apos;s Connect
-                </a>
               </div>
             </div>
 
@@ -212,17 +236,19 @@ export default function Hero({ theme, onToggleTheme, onOpenCV }: HeroProps) {
         <div className="flex w-max animate-editorial-marquee text-xs font-medium tracking-wider text-[#525866] dark:text-zinc-400 whitespace-nowrap">
           {Array.from({ length: 4 }).map((_, idx) => (
             <div key={idx} className="flex items-center gap-6 px-3">
-              <span>Frontend Engineering</span>
+              <span>Jambyte (Live)</span>
               <span aria-hidden="true">·</span>
-              <span>UI/UX Product Design</span>
+              <span>Datamesolution .com &amp; .ng</span>
               <span aria-hidden="true">·</span>
-              <span>Applied AI Systems</span>
+              <span>Datamesolution Finance</span>
               <span aria-hidden="true">·</span>
-              <span>Technology Education</span>
+              <span>BizMIO</span>
               <span aria-hidden="true">·</span>
-              <span>Digital Commerce Strategy</span>
+              <span>Dwellingly</span>
               <span aria-hidden="true">·</span>
-              <span>M.Tech IT Research</span>
+              <span>MentorGrid</span>
+              <span aria-hidden="true">·</span>
+              <span>UX Case Studies &amp; M.Tech Research</span>
               <span aria-hidden="true">·</span>
             </div>
           ))}

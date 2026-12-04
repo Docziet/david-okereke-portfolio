@@ -9,10 +9,13 @@ import type {
   CertificationItem,
   CompactProject,
   DiscrepancyItem,
+  EditableProfileData,
   EducationItem,
   ExperienceItem,
+  PortfolioInsight,
   ProjectCaseStudy,
   RecommendedProject,
+  ResearchItem,
   SkillGroup,
   TestimonialItem,
 } from "../types/portfolio";
@@ -26,14 +29,24 @@ export const ASSETS = {
   portraitCasual,
 };
 
-export const PROFILE = {
+export const DEFAULT_EDITABLE_PROFILE: EditableProfileData = {
   fullName: "Okereke David Chidozie",
-  shortName: "Okereke David",
-  tagline: "Building meaningful digital experiences at the intersection of software, products, and intelligence.",
+  tagline:
+    "Building meaningful digital experiences at the intersection of software, products, and intelligence.",
   subheadline:
     "Computer Science graduate (4.32/5.00), M.Tech IT researcher, Frontend & 3MTT Software Development Instructor, Founder of Datamesolution Technologies, and emerging AI Engineer.",
+  bioPrimary:
+    "My path in technology began by solving everyday friction rather than studying theory in isolation. While earning my B.Tech in Computer Science at the Federal University of Technology, Akure (graduating with a 4.32 / 5.00 CGPA, Second Class Upper, and four-time Dean's List recognition), I founded Datamesolution Technologies, growing it into a multi-service digital platform serving thousands of Nigerian users.",
+  bioSecondary:
+    "Across training 700+ learners at Brainbench, mentoring 100+ aspiring developers and 3MTT fellows at Kinplus Technologies, shipping live AI-assisted and infrastructure products (Jambyte, Datamesolution Finance, BizMIO, Dwellingly), and conducting M.Tech research on multi-agent AI and data systems, I build software grounded in human utility, data discipline, and service.",
   location: "Ado-Ekiti, Ekiti State, Nigeria",
-  availability: "Open to Frontend / Software Engineering Internships & AI Engineering Collaborations",
+  availability:
+    "Open to Frontend / Software Engineering Internships & Applied AI Collaborations",
+};
+
+export const PROFILE = {
+  ...DEFAULT_EDITABLE_PROFILE,
+  shortName: "Okereke David",
   email: "docziet@gmail.com",
   phone: "+234 906 618 9493",
   secondaryPhone: "+234 813 181 6086",
@@ -41,6 +54,11 @@ export const PROFILE = {
     linkedin: "https://www.linkedin.com/in/davidokereke/",
     github: "https://github.com/Docziet",
     datamesolution: "https://datamesolution.com/",
+    datamesolutionNew: "https://datamesolution.ng/",
+    jambyte: "https://jambyte.vercel.app/",
+    datamefinance: "https://datamefinance.ai.studio/",
+    bizmio: "https://bizmio.ai.studio/",
+    dwellingly: "https://dwellingly.ai.studio/",
     facebook: "https://www.facebook.com/D.okedav/",
     legacyPortfolio: "https://docziet.github.io/Personalsite",
   },
@@ -49,13 +67,13 @@ export const PROFILE = {
       label: "Immediate Focus",
       title: "Frontend & Product Engineering",
       description:
-        "Translating user-centered UI/UX designs into accessible, responsive web interfaces using HTML5, CSS3, JavaScript, React, and Tailwind CSS, backed by real product ownership.",
+        "Translating user-centered UI/UX designs into accessible, responsive web interfaces using HTML5, CSS3, JavaScript, React, TypeScript, and Tailwind CSS.",
     },
     {
       label: "Long-Term Direction",
-      title: "AI Engineering & Intelligent Systems",
+      title: "AI Engineering & Predictive Systems",
       description:
-        "Building grounded AI applications with Python, open-model & Gemini LLM APIs, and multi-agent architectures—exemplified by Jambyte, SkillPath AI, and M.Tech precision agriculture research.",
+        "Building grounded AI applications and data-driven decision tools with Python, Gemini/open-model APIs, and multi-agent architectures—demonstrated across Jambyte, Datamesolution Finance, and M.Tech research.",
     },
   ],
   faithQuotes: {
@@ -74,9 +92,14 @@ export const PROFILE = {
   },
   verifiedMetrics: [
     {
-      value: "15,000+",
-      label: "Platform Users Served",
-      context: "Datamesolution Technologies (2021–Present)",
+      value: "13,840",
+      label: "Platform Users (Dec 2026)",
+      context: "Datamesolution · 5,000 (2023) → 10,000 (2025) → 13,840",
+    },
+    {
+      value: "1,000+",
+      label: "Play Store Downloads",
+      context: "Datamesolution Android App (tracked separately from users)",
     },
     {
       value: "700+",
@@ -84,378 +107,868 @@ export const PROFILE = {
       context: "Digital skills & UI/UX at Brainbench (2024–2025)",
     },
     {
-      value: "100+",
-      label: "Developers Mentored",
-      context: "Frontend & 3MTT fellows at Kinplus (2026–Present)",
-    },
-    {
       value: "4.32 / 5.00",
       label: "B.Tech CGPA (2:1)",
-      context: "FUTA Computer Science · 4× Dean's List",
+      context: "FUTA Computer Science · 100+ devs mentored at Kinplus",
     },
   ],
 };
 
 export const CASE_STUDIES: ProjectCaseStudy[] = [
+  // ========================
+  // A. LIVE PRODUCTS
+  // ========================
   {
     id: "jambyte",
     title: "Jambyte",
-    subtitle: "Structured UTME Exam Preparation & Grounded AI Tutoring Platform",
-    category: "AI & EdTech",
-    status: "In Development",
+    subtitle: "Live JAMB UTME Preparation & AI-Assisted Learning Platform",
+    portfolioSection: "live",
+    category: "EdTech",
+    tags: ["AI and Intelligent Applications", "Software Development", "EdTech"],
+    status: "Live",
+    publishState: "published",
+    featured: true,
     year: "2025 – Present",
-    role: "Product Architect, UI/UX Designer & Full-Stack Developer",
+    role: "Product Architect, UI/UX Designer & Developer",
     summary:
-      "An EdTech preparation platform helping Nigerian UTME candidates master Mathematics, Physics, Chemistry, and English through authored syllabus lessons, daily CBT simulations, weak-topic analytics, and a grounded AI tutor.",
+      "A live, deployed JAMB UTME preparation platform combining structured syllabus-based study, daily Computer-Based Testing (CBT) across Mathematics, Physics, Chemistry, and English, and AI-assisted study support.",
+    liveUrl: "https://jambyte.vercel.app/",
     mockupType: "jambyte",
-    isConceptualMockup: true,
-    technologies: [
-      "React & TypeScript",
-      "Tailwind CSS",
-      "Gemini API",
-      "Groq / OpenRouter Exploration",
-      "CBT Timer & Scoring Engine",
-      "Persistent Progress Storage",
+    isConceptualMockup: false,
+    verificationTier: "Independently Verified",
+    layoutStyle: "hero-split",
+    gallery: [
+      {
+        id: "jambyte-hero",
+        url: "/assets/aistudio/jambyte_97051305.png",
+        caption: "Jambyte public landing page showcasing desktop and mobile UTME dashboard preview",
+        altText: "Jambyte landing hero with desktop and mobile dashboard frames",
+        kind: "cover",
+        isFeatured: true,
+        order: 0,
+      },
+      {
+        id: "jambyte-workspace",
+        url: "/assets/aistudio/jambyte__2__a5c73752.png",
+        caption: "Interactive study workspace preview — Daily Dashboard, Practice & CBT, Mastery Analytics",
+        altText: "Jambyte interactive study workspace switcher",
+        kind: "desktop",
+        isFeatured: false,
+        order: 1,
+      },
+      {
+        id: "jambyte-loop",
+        url: "/assets/aistudio/jambyte__3__8cf4012f.png",
+        caption: "Connected 5-step study loop: Plan, Learn, Practise, Fix Mistakes, Master",
+        altText: "Jambyte 5-step connected learning loop",
+        kind: "desktop",
+        isFeatured: false,
+        order: 2,
+      },
+      {
+        id: "jambyte-practice",
+        url: "/assets/aistudio/jambyte_practice_2cef353f.PNG",
+        caption: "Live UTME practice & CBT selector: Solo study, multiplayer challenges, 1978–2026 past years & Mistake Review",
+        altText: "Jambyte live CBT and multiplayer practice modes",
+        kind: "dashboard",
+        isFeatured: false,
+        order: 3,
+      },
+      {
+        id: "jambyte-analytics",
+        url: "/assets/aistudio/jambyte__5__8d470224.png",
+        caption: "Learning time breakdown, personalised revision recommendations & daily/weekly study streak targets",
+        altText: "Jambyte learning time breakdown and personalized recommendations",
+        kind: "dashboard",
+        isFeatured: false,
+        order: 4,
+      },
+      {
+        id: "jambyte-mastery",
+        url: "/assets/aistudio/Jambyte__6__0d109d5c.png",
+        caption: "Progress score trends and multi-indicator readiness across 85 UTME syllabus topics",
+        altText: "Jambyte progress trends chart and topic mastery breakdown",
+        kind: "dashboard",
+        isFeatured: false,
+        order: 5,
+      },
+      {
+        id: "jambyte-leaderboard",
+        url: "/assets/aistudio/jambyte_leaderboard_a5871020.PNG",
+        caption: "Privacy-safe global standings leaderboard across accuracy, active study & consistency",
+        altText: "Jambyte global standings leaderboard",
+        kind: "dashboard",
+        isFeatured: false,
+        order: 6,
+      },
+      {
+        id: "jambyte-login",
+        url: "/assets/aistudio/jambyte__4__c6570fc0.png",
+        caption: "Authentication gate supporting Google Sign-In and email login",
+        altText: "Jambyte sign-in screen",
+        kind: "desktop",
+        isFeatured: false,
+        order: 7,
+      },
     ],
-    links: [],
+    technologies: [
+      "React & Web Frontend",
+      "Vercel Deployment",
+      "Gemini / Groq / OpenRouter Exploration",
+      "CBT Exam Interface",
+      "Responsive Study UI",
+    ],
+    links: [{ label: "Launch Live App", url: "https://jambyte.vercel.app/" }],
     overview:
-      "Jambyte is designed to bridge the gap between passive past-question PDFs and overly expensive private tutoring for JAMB UTME students. Rather than generating entire study curricula unpredictably on the fly, Jambyte pairs structured, syllabus-authored lessons with an AI tutor that clarifies concepts, explains missed questions, and adapts study recommendations to a student's actual test history.",
+      "Jambyte is a deployed educational technology platform built to help Nigerian UTME candidates move beyond fragmented past-question PDFs. Verified live screens show a daily study plan, UTME syllabus navigation, solo and multiplayer CBT practice (1978–2026 past years), a Mistake Review notebook, mastery readiness analytics across 85 topics, and a privacy-safe leaderboard.",
     problemStatement:
-      "Millions of Nigerian secondary school graduates prepare for JAMB UTME using static past-question booklets or generic AI chatbots that hallucinate syllabus scope, lack Nigerian exam formatting, and fail to track topic-level weaknesses over time.",
+      "Students preparing for JAMB UTME often rely on static answer booklets or ungrounded AI chatbots that stray outside the Nigerian curriculum, offer zero topic-level diagnostics, and fail to simulate real CBT exam pacing.",
     targetUsers:
-      "JAMB UTME candidates preparing across STEM and core subjects (Mathematics, Physics, Chemistry, English), plus independent learners seeking disciplined daily practice.",
+      "Nigerian secondary school graduates and UTME candidates preparing in Mathematics, Physics, Chemistry, and English.",
     motivation:
-      "Drawing from my experience training 700+ students in digital literacy and working directly with Computer-Based Testing (CBT) infrastructure at Brainbench, I saw firsthand how exam anxiety and unstructured study routines limit bright students.",
+      "Having administered and troubleshot physical CBT systems and trained 700+ students at Brainbench, I witnessed how exam unfamiliarity and unstructured revision hold back capable students.",
     designApproach:
-      "I designed Jambyte around three high-frequency student rituals: a calm 15-minute daily CBT drill, a syllabus-aligned study reader with an embedded scientific calculator, and a post-test diagnostic screen that highlights weak sub-topics before inviting the AI tutor to explain mistakes.",
+      "Structured around low-friction daily revision: a 5-step connected loop (Plan, Learn, Practise, Fix Mistakes, Master), calm CBT pacing controls, authored syllabus lessons, and targeted review loops.",
     keyFeatures: {
       implemented: [
-        "Structured syllabus navigation across Mathematics, Physics, Chemistry, and English",
-        "Interactive CBT exam runner with subject tabs, countdown timer, and persistent test score tracking",
-        "In-app scientific calculator and post-submission answer review workflow",
+        "Live deployed web application at jambyte.vercel.app with Google & email authentication",
+        "Daily dashboard, study-plan scheduling, syllabus tracker, and Mistake Review workflow",
+        "Solo CBT practice, multiplayer challenge rooms, 1978–2026 past years, mastery analytics, and leaderboard",
       ],
       developing: [
-        "AI-powered contextual tutoring exploring Gemini, Groq, and OpenRouter fallback routing",
-        "Automated weak-topic identification and personalized study plan sequencing",
-        "AI-generated performance insight summaries from multi-session score trends",
+        "Expanded AI tutor provider routing (Gemini, Groq, OpenRouter) and AI learning insight refinements",
+        "Deeper topic coverage expansion across additional UTME subjects",
       ],
       planned: [
-        "Full historical past-question bank indexed by examination year and syllabus topic",
-        "Offline-tolerant PWA study mode for low-connectivity environments",
+        "Offline-tolerant PWA study mode and expanded school cohort analytics",
       ],
     },
     challenges: [
-      "Preventing LLM hallucination on strict JAMB syllabus definitions and mathematical derivations.",
-      "Balancing free/accessible LLM API rate limits (Gemini, Groq, OpenRouter) while keeping response latency acceptable for students.",
-      "Designing a distraction-free CBT interface that mirrors real exam conditions on both mobile phones and desktops.",
+      "Preventing LLM hallucinations on strict JAMB syllabus definitions and numerical problems.",
+      "Managing free-tier AI latency and rate limits while keeping student revision responsive.",
     ],
     tradeoffs: [
-      "Chose authored/pre-generated syllabus lessons paired with an on-demand AI tutor instead of 100% live AI-generated lessons—trading infinite variety for curriculum accuracy, deterministic structure, and drastically lower API token cost.",
+      "Chose authored/structured syllabus lessons supported by an AI personal teacher instead of generating entire lessons dynamically on every request—prioritizing syllabus accuracy and reliability.",
     ],
     lessonsLearned: [
-      "In EdTech, reliability and syllabus alignment matter far more than flashy AI generation.",
-      "Provider abstraction across Gemini, Groq, and OpenRouter protects student workflows from single-API quota bottlenecks.",
+      "Deploying early on Vercel exposes real responsive layout edge cases across student mobile devices.",
+      "Grounded curriculum structure must precede AI personalization.",
     ],
     futureImprovements: [
-      "Complete backend database persistence for cross-device study streaks and teacher cohort dashboards.",
-      "Publish a full interactive demo link and open technical architecture post-mortem.",
-    ],
-  },
-  {
-    id: "datamesolution",
-    title: "Datamesolution Technologies",
-    subtitle: "Multi-Service Digital Transactions, Utility Payments & Reseller Platform",
-    category: "FinTech & Commerce",
-    status: "Live Product",
-    year: "2021 – Present",
-    role: "Founder, CEO & Digital Product Lead",
-    summary:
-      "A live Nigerian digital subscription and utility payments platform delivering mobile data, airtime, cable TV, electricity billing, bulk SMS, exam checkers, and reseller tools across web, mobile, and admin systems.",
-    mockupType: "datamesolution",
-    isConceptualMockup: true,
-    technologies: [
-      "Web Platform",
-      "Mobile Applications",
-      "Virtual Account & Wallet Ledger",
-      "Telecom & Utility APIs",
-      "Payment Gateway Integration",
-      "Reseller Referral Engine",
-    ],
-    links: [{ label: "Visit Live Platform", url: "https://datamesolution.com/" }],
-    overview:
-      "Founded in 2021 while studying Computer Science at FUTA, Datamesolution Technologies grew from solving campus data affordability into a full-service digital commerce platform serving over 15,000 users (per verified CV records) across Nigeria.",
-    problemStatement:
-      "Students, everyday consumers, and small telecom resellers needed a reliable, transparent, and cost-effective single interface for recurring digital utilities—without hidden bank charges or fragmented vendor apps.",
-    targetUsers:
-      "Nigerian university students, everyday mobile subscribers, and micro-entrepreneurs operating local airtime/data reseller storefronts.",
-    motivation:
-      "I wanted to build a sustainable technology business that solved an immediate daily pain point while teaching me end-to-end product management, customer support operations, and financial reconciliation.",
-    designApproach:
-      "Focused on transaction speed and trust: clear wallet balance visibility, instant virtual account funding, transparent receipt logs, and low-friction 3-step purchase flows that work reliably even on 3G mobile networks.",
-    keyFeatures: {
-      implemented: [
-        "Mobile data bundles across major Nigerian telecom networks and instant airtime top-up",
-        "Cable TV subscriptions, electricity meter payments, bulk SMS, and exam result pin checkers",
-        "Recharge card printing, airtime-to-cash conversion, virtual account funding, and wallet history",
-        "Reseller tiering, referral tracking, and administrative reconciliation dashboard",
-      ],
-      developing: [
-        "Enhanced customer self-service diagnostics and automated webhook failure recovery",
-      ],
-      planned: [
-        "Deeper merchant analytics and automated recurring bill scheduling",
-      ],
-    },
-    challenges: [
-      "Handling upstream telecom provider downtime and partial-fulfillment edge cases without losing customer trust.",
-      "Maintaining accurate ledger reconciliation between payment gateways, virtual accounts, and user wallets during peak traffic.",
-      "Coordinating external developers and technical vendors while owning business strategy and customer support.",
-    ],
-    tradeoffs: [
-      "Prioritized transaction reliability, automated wallet refund safeguards, and clear status messaging over complex visual animations in the core checkout flow.",
-    ],
-    lessonsLearned: [
-      "Real-world software lives or dies by operational edge cases—idempotency, clear error states, and responsive support.",
-      "Understanding both business unit economics and UX friction makes me a significantly stronger product-minded engineer.",
-    ],
-    futureImprovements: [
-      "Integrate intelligent transaction anomaly detection and automated WhatsApp support triage.",
+      "Continue expanding verified question banks and publish release-level performance metrics.",
     ],
   },
   {
     id: "datamesolution-finance",
     title: "Datamesolution Finance",
-    subtitle: "Personal & Small Business Financial Ledger with AI Coaching",
-    category: "FinTech & Commerce",
-    status: "In Development",
+    subtitle: "Live Personal & Small Business Financial Management Platform",
+    portfolioSection: "live",
+    category: "FinTech",
+    tags: ["AI and Intelligent Applications", "FinTech", "SaaS and Business Applications"],
+    status: "Live",
+    publishState: "published",
+    featured: true,
     year: "2025 – Present",
     role: "Product Strategist, Designer & Developer",
     summary:
-      "A financial management application under development to help Nigerian individuals and small businesses track cash flow, borrowed funds, credit, reminders, and receive AI-guided financial insights.",
+      "A live financial management web application helping individuals and Nigerian small businesses organize cash flow, multi-business workspaces, credit owed, borrowed money, aging debt distribution, and AI-assisted coaching.",
+    liveUrl: "https://datamefinance.ai.studio/",
     mockupType: "finance",
-    isConceptualMockup: true,
+    isConceptualMockup: false,
+    verificationTier: "Independently Verified",
+    layoutStyle: "editorial-gallery",
+    gallery: [
+      {
+        id: "dmf-dashboard",
+        url: "/assets/aistudio/datamefinance__2__c73ace88.png",
+        caption: "Personal account dashboard displaying cash balance, income/expense flow, customer receivables & Ask AI Coach action",
+        altText: "Datamesolution Finance personal account dashboard",
+        kind: "cover",
+        isFeatured: true,
+        order: 0,
+      },
+      {
+        id: "dmf-owed",
+        url: "/assets/aistudio/datamefinance__3__8cabd237.png",
+        caption: "Cross-workspace debt hub (My Money Owed) with net debt position, aging distribution & per-workspace breakdown",
+        altText: "Datamesolution Finance My Money Owed debt tracking view",
+        kind: "dashboard",
+        isFeatured: false,
+        order: 1,
+      },
+      {
+        id: "dmf-business",
+        url: "/assets/aistudio/datamefinance__4__8f53a2e0.png",
+        caption: "Multi-business workspace hub with revenue/profit overview and internal workspace transfers",
+        altText: "Datamesolution Finance Business Hub and internal transfers",
+        kind: "dashboard",
+        isFeatured: false,
+        order: 2,
+      },
+      {
+        id: "dmf-launch",
+        url: "/assets/aistudio/datamefinance_59c9a7de.png",
+        caption: "Datamesolution Finance branded PWA launch screen",
+        altText: "Datamesolution Finance loading screen",
+        kind: "desktop",
+        isFeatured: false,
+        order: 3,
+      },
+    ],
     technologies: [
-      "Google AI Studio / Gemini",
-      "PostgreSQL",
+      "Google AI Studio & Gemini",
+      "PostgreSQL Exploration",
       "Paystack Exploration",
-      "WhatsApp Workflow",
-      "React / TypeScript",
+      "WhatsApp Integration",
+      "TypeScript & React",
     ],
-    links: [],
+    links: [{ label: "Open Live App", url: "https://datamefinance.ai.studio/" }],
     overview:
-      "Born directly from observing small vendors and Datamesolution resellers mix personal and business cash in a single bank account, Datamesolution Finance models real informal-sector financial habits—including loans, credit owed by customers, and repayment reminders.",
+      "Datamesolution Finance addresses a real gap observed among Datamesolution resellers and retail merchants: personal spending, business cash, customer credit, and borrowed funds frequently get mixed together without structured tracking.",
     problemStatement:
-      "Most Western personal finance apps ignore critical realities for Nigerian micro-businesses: informal credit ('buy now, pay later'), borrowed capital tracking, and WhatsApp-first customer communication.",
+      "Generic expense trackers rarely model Nigerian informal-sector workflows—specifically separating personal vs. business workspaces, tracking customer receivables ('who owes me'), borrowed money ('who I owe'), aging distributions, and WhatsApp-ready collection messages.",
     targetUsers:
-      "Small retail shop owners, solo freelancers, student entrepreneurs, and digital service resellers.",
+      "Small business owners, telecom/digital resellers, solo operators, and individuals seeking structured money discipline.",
     motivation:
-      "Having managed daily retail inventory at Davimart Provisions and transaction ledgers at Datamesolution, I saw how easily profitable small businesses fail due to untracked credit and mixed cash flow.",
+      "Built directly out of lessons managing daily retail operations at Davimart Provisions and digital wallet ledgers at Datamesolution Technologies.",
     designApproach:
-      "Designed a unified financial command center separating liquid cash, receivables (money owed to you), and payables (borrowed money), backed by conversational entry and an AI financial coach that translates raw entries into plain-English weekly advice.",
+      "Organized around transparent personal and business workspaces, cross-workspace debt visibility, internal capital/drawings transfers that avoid inflating sales revenue, and an integrated AI Coach.",
     keyFeatures: {
       implemented: [
-        "Core product architecture, data schema design, and interactive dashboard UI prototypes",
-        "Income, expense, loan, and customer credit categorization models",
+        "Live PWA-ready application deployed at datamefinance.ai.studio with dark/light mode",
+        "Personal Account & Multi-Business Hub dashboards with internal workspace transfers",
+        "My Money Owed cross-workspace debt hub, aging distribution chart, budgets & savings views",
       ],
       developing: [
-        "PostgreSQL ledger persistence and Paystack payment-link verification workflows",
-        "Gemini-powered AI financial coach for cash-flow pattern commentary and savings nudges",
+        "Expanded AI financial coach insights and smarter transaction categorization",
+        "Deeper PostgreSQL persistence, Paystack workflow integrations, and automated WhatsApp reminders",
       ],
       planned: [
-        "Automated WhatsApp payment reminders and conversational expense logging",
-        "Exportable monthly profit-and-loss summaries for micro-credit applications",
+        "Scheduled automated collection nudges and exportable monthly SMB financial statements",
       ],
     },
     challenges: [
-      "Designing rapid 5-second transaction entry so busy shopkeepers actually log daily sales.",
-      "Ensuring AI financial coaching remains strictly grounded in computed ledger totals rather than guessing numbers.",
+      "Preventing owner transfers between personal and business accounts from inflating reported business revenue.",
+      "Separating deterministic financial math from natural-language AI coaching so balances stay strictly accurate.",
     ],
     tradeoffs: [
-      "Separated deterministic arithmetic calculations (SQL/TypeScript) from LLM narrative generation so numbers are 100% auditable.",
+      "Kept ledger arithmetic deterministic while using Gemini strictly for categorization guidance, insight narration, and message drafting.",
     ],
     lessonsLearned: [
-      "Financial UX succeeds when it mirrors the mental model of a physical ledger notebook while adding automated reminders.",
+      "Financial tools gain daily adoption when they directly speed up real cash collection workflows and keep personal vs. business ledgers cleanly isolated.",
     ],
     futureImprovements: [
-      "Pilot testing with 20 local Ado-Ekiti merchants to refine credit reminder tone and WhatsApp workflow.",
-    ],
-  },
-  {
-    id: "skillpath-ai",
-    title: "SkillPath AI",
-    subtitle: "Personalized AI Learning & Skill Mastery Platform for Web Beginners",
-    category: "AI & EdTech",
-    status: "In Development",
-    year: "2026 – Present",
-    role: "Creator, System Architect & Instructor",
-    summary:
-      "An adaptive learning platform starting with beginner web development—combining structured milestone roadmaps, FastAPI orchestration, PostgreSQL persistence, and open-model LLM APIs.",
-    mockupType: "skillpath",
-    isConceptualMockup: true,
-    technologies: [
-      "Next.js",
-      "FastAPI (Python)",
-      "PostgreSQL (Neon)",
-      "Groq LLM API",
-      "Gemini Fallback",
-    ],
-    links: [],
-    overview:
-      "SkillPath AI directly translates my classroom experience teaching HTML, CSS, JavaScript, and React to 100+ learners at Kinplus Technologies into a structured self-paced mastery system.",
-    problemStatement:
-      "Beginner developers drown in disconnected tutorials ('tutorial hell') without knowing which skill gap is blocking their next project or receiving immediate diagnostic feedback on small code exercises.",
-    targetUsers:
-      "Aspiring frontend and web development learners, bootcamp cohorts, and self-taught beginners in Nigeria and beyond.",
-    motivation:
-      "Teaching 3MTT fellows and interns showed me the exact recurring mental bottlenecks beginners hit with CSS layout, DOM state, and asynchronous JavaScript.",
-    designApproach:
-      "Built around progressive skill trees rather than endless video playlists: short conceptual checkpoints, practical mini-builds, and structured AI rubric feedback.",
-    keyFeatures: {
-      implemented: [
-        "Curriculum taxonomy for beginner HTML, CSS, JavaScript, and responsive layout milestones",
-        "Full-stack system architecture blueprint (Next.js + FastAPI + Neon PostgreSQL)",
-      ],
-      developing: [
-        "FastAPI service orchestrating Groq open-model inference with Gemini API fallback",
-        "Learner mastery state tracking and adaptive next-lesson recommendation",
-      ],
-      planned: [
-        "Interactive browser code sandbox with automated test feedback",
-        "Instructor cohort analytics dashboard for bootcamp facilitators",
-      ],
-    },
-    challenges: [
-      "Keeping LLM feedback pedagogical (guiding the learner with hints) instead of simply handing out copy-paste solutions.",
-    ],
-    tradeoffs: [
-      "Selected FastAPI + Python for the backend to deepen Python engineering rigor and simplify future AI agent/evaluation pipelines.",
-    ],
-    lessonsLearned: [
-      "Pedagogical prompt constraints require just as much engineering discipline as database schemas.",
-    ],
-    futureImprovements: [
-      "Release open beta for beginner web cohorts at Kinplus Technologies.",
-    ],
-  },
-  {
-    id: "action-ai",
-    title: "ActionAI",
-    subtitle: "Conversation-to-Action Productivity Concept (Talent Nation Challenge)",
-    category: "Productivity & AI",
-    status: "Concept & Prototype",
-    year: "2026",
-    role: "Product Strategist & AI Workflow Designer",
-    summary:
-      "An AI productivity concept explored during the Talent Nation AI Rebuild Challenge that transforms unstructured team chats and meeting threads into structured tasks, deadlines, commitments, and follow-ups.",
-    mockupType: "actionai",
-    isConceptualMockup: true,
-    technologies: [
-      "Structured LLM Extraction",
-      "Prompt Engineering",
-      "JSON Schema Workflows",
-      "UI/UX Prototyping",
-    ],
-    links: [],
-    overview:
-      "ActionAI addresses 'chat amnesia'—where critical project decisions, owner commitments, and unanswered questions get buried inside fast-moving WhatsApp, Slack, or Discord threads.",
-    problemStatement:
-      "Small teams coordinate work in chat, yet chat tools are terrible task managers; valuable commitments and open questions silently disappear within hours.",
-    targetUsers:
-      "Startup teams, student project groups, and product coordinators managing asynchronous chat threads.",
-    motivation:
-      "Explored as part of the Talent Nation AI Rebuild Challenge to practice structured information extraction and user-centered AI interaction design.",
-    designApproach:
-      "Instead of producing another generic wall-of-text summary, ActionAI parses conversations into five distinct, scannable buckets: Assigned Tasks, Explicit Deadlines, Commitments, Follow-ups, and Unanswered Questions.",
-    keyFeatures: {
-      implemented: [
-        "Challenge concept architecture, extraction schema design, and interactive UI workflow mockup",
-      ],
-      developing: [
-        "Prompt evaluation tests on multi-speaker Nigerian team chat transcripts",
-      ],
-      planned: [
-        "One-click export to task boards or calendar reminders",
-      ],
-    },
-    challenges: [
-      "Distinguishing casual suggestions from real commitments in informal conversational language.",
-    ],
-    tradeoffs: [
-      "Explicitly surfaced 'Unanswered Questions' as a first-class output card rather than hiding ambiguity.",
-    ],
-    lessonsLearned: [
-      "Users trust AI productivity tools more when outputs are structured, concise, and visibly trace back to who promised what.",
-    ],
-    futureImprovements: [
-      "Build a live paste-and-extract web demo powered by structured JSON output schemas.",
+      "Document live Paystack and WhatsApp webhook milestones once finalized.",
     ],
   },
   {
     id: "bizmio",
     title: "BizMIO",
-    subtitle: "Small Business Operations & Daily Workflow Management Concept",
-    category: "Productivity & AI",
-    status: "Concept & Prototype",
-    year: "2025",
-    role: "Product Designer & Strategist",
+    subtitle: "Warm Editorial Ledger for Small Business Operations & Workflow Management",
+    portfolioSection: "live",
+    category: "SaaS and Business Applications",
+    tags: ["SaaS and Business Applications", "Product Design", "Software Development"],
+    status: "Live",
+    publishState: "published",
+    featured: true,
+    year: "2025 – Present",
+    role: "Product Lead & Interface Designer",
     summary:
-      "A product design and strategy case study focused on helping local small businesses organize inventory, daily operations, staff handoffs, and customer records in one calm workspace.",
+      "A live small business management application (Business Management, Intelligence & Organisation) crafted with a Warm Editorial Ledger aesthetic—helping provision stores, POS agents, VTU desks, and boutiques track sales, cash drawer vs. bank split, running expenses, and WhatsApp customer updates.",
+    liveUrl: "https://bizmio.ai.studio/",
     mockupType: "bizmio",
-    isConceptualMockup: true,
-    technologies: [
-      "Figma",
-      "User Research",
-      "Wireframing & Prototyping",
-      "Design Systems",
-      "Product Strategy",
+    isConceptualMockup: false,
+    verificationTier: "Independently Verified",
+    layoutStyle: "editorial-gallery",
+    gallery: [
+      {
+        id: "bizmio-hero",
+        url: "/assets/aistudio/bizmio_496e8e57.PNG",
+        caption: "BizMIO landing hero & Example Shop Ledger View (Cash Drawer, Bank & POS)",
+        altText: "BizMIO landing page with Warm Editorial Ledger example view",
+        kind: "cover",
+        isFeatured: true,
+        order: 0,
+      },
+      {
+        id: "bizmio-home",
+        url: "/assets/aistudio/Bizmio2_d91f89c2.PNG",
+        caption: "Owner workspace home for Davimart Provisions showing cash-vs-bank drawer control, 7-day sales & net profit",
+        altText: "BizMIO owner home dashboard for Davimart Provisions",
+        kind: "dashboard",
+        isFeatured: false,
+        order: 1,
+      },
+      {
+        id: "bizmio-expenses",
+        url: "/assets/aistudio/bizmio3_fe18d5a5.PNG",
+        caption: "Running Expenses slip separating operating costs (fuel, electricity, wages) from stock purchases",
+        altText: "BizMIO Running Expenses form and spend register",
+        kind: "desktop",
+        isFeatured: false,
+        order: 2,
+      },
+      {
+        id: "bizmio-whatsapp",
+        url: "/assets/aistudio/bizmio4_fb37fb2e.PNG",
+        caption: "Messaging & Alerts workspace with Direct WhatsApp Message composer and Sent Message Log",
+        altText: "BizMIO WhatsApp messaging and delivery register",
+        kind: "dashboard",
+        isFeatured: false,
+        order: 3,
+      },
     ],
-    links: [],
+    technologies: [
+      "React & Web Interface",
+      "Warm Editorial Ledger Design System",
+      "Plus Jakarta Sans & DM Sans",
+      "Operational Information Architecture",
+    ],
+    visualIdentityNote:
+      "Warm Editorial Ledger palette with forest-green visual anchors, Plus Jakarta Sans & DM Sans typography.",
+    links: [{ label: "Open Live App", url: "https://bizmio.ai.studio/" }],
     overview:
-      "BizMIO explores how complex ERP software can be distilled into an approachable daily operations workspace for small retail and service businesses.",
+      "BizMIO (Business Management, Intelligence & Organisation) gives Nigerian provision stores, POS agents, VTU desks, boutiques, pharmacies, and service shops a calm, jargon-free ledger to control daily sales, cash drawer counts, stock restocks, running expenses, business audits, and WhatsApp customer alerts.",
     problemStatement:
-      "Existing enterprise ERP tools are too expensive, desktop-heavy, and jargon-filled for local retail and service operators, forcing them back to fragmented paper notebooks.",
+      "Small business owners often oscillate between chaotic paper notebooks and bloated enterprise accounting software filled with confusing accounting jargon.",
     targetUsers:
-      "Retail store managers, service operators, and growing small businesses transitioning from paper records.",
+      "Provision store owners, POS agents, VTU desks, boutiques, pharmacies, and service shop operators.",
     motivation:
-      "Inspired by my years managing store operations and inventory at Davimart Provisions alongside product design training at Axia Africa.",
+      "Translates hands-on retail operations at Davimart Provisions into an intuitive, zero-jargon daily ledger.",
     designApproach:
-      "Applied human-centered design thinking: simplified terminology, high-contrast mobile-ready layouts, and low-click daily closing checklists.",
+      "Established a Warm Editorial Ledger design direction anchored by forest-green action points, clear separation between stock purchases and running expenses, cash-vs-bank drawer reconciliation, and direct WhatsApp customer outreach.",
     keyFeatures: {
       implemented: [
-        "User journey mapping, low-fidelity wireframes, and high-fidelity Figma UI system",
+        "Live deployed workspace accessible at bizmio.ai.studio with multi-shop switching",
+        "Daily counter sales, cash-vs-bank drawer control, quick-increment expense slips & business audits",
+        "Messaging & Alerts workspace with direct WhatsApp updates and sent message delivery register",
       ],
       developing: [
-        "Interactive frontend component prototypes",
+        "Public storefront browsing workflows and deeper multi-staff permission controls",
       ],
       planned: [
-        "Unification of core operational insights with Datamesolution Finance ledger concepts",
+        "Team shift handoffs and downloadable periodic audit reports",
       ],
     },
     challenges: [
-      "Designing multi-role operational visibility without overwhelming a first-time non-technical business owner.",
+      "Helping non-accountants distinguish stock purchases from daily running expenses effortlessly.",
     ],
     tradeoffs: [
-      "Excluded complex double-entry accounting jargon in favor of intuitive 'Stock In / Sales Out / Cash Balance' workflows.",
+      "Prioritized approachable plain-English terminology ('Money You Have Now', 'Count Drawer', 'Purchases & Stock') over dense double-entry accounting tables.",
     ],
     lessonsLearned: [
-      "Domain empathy from actually running a physical store creates design clarity no abstract assumption can match.",
+      "Distinctive typography, restrained color anchors, and real-world shop terminology immediately build operator confidence.",
     ],
     futureImprovements: [
-      "Translate core Figma flows into a responsive React + TypeScript frontend prototype.",
+      "Continue expanding automated daily summary alerts and multi-store analytics.",
     ],
+  },
+  {
+    id: "dwellingly",
+    title: "Dwellingly",
+    subtitle: "Nigerian Rental Infrastructure & Property Management Platform (Live · Under Active Development)",
+    portfolioSection: "live",
+    category: "SaaS and Business Applications",
+    tags: ["FinTech", "SaaS and Business Applications", "Software Development", "Product Design"],
+    status: "Live",
+    publishState: "published",
+    featured: true,
+    year: "2026",
+    role: "Creator, Product Architect & Developer",
+    summary:
+      "Formerly named KoraNest, Dwellingly is a live Nigerian rental infrastructure and property management platform—currently under active development—connecting landlords, tenants, property seekers, and residential communities with rent invoicing, Paystack & manual NIP transfer verification, and manager delegation.",
+    liveUrl: "https://dwellingly.ai.studio/",
+    mockupType: "dwellingly",
+    isConceptualMockup: false,
+    verificationTier: "User-Confirmed",
+    layoutStyle: "editorial-gallery",
+    gallery: [
+      {
+        id: "dwellingly-hero",
+        url: "/assets/aistudio/Koranest1_d7bda0cb.PNG",
+        caption: "Public landing hero ('Manage Properties. Connect Communities. Find Your Next Home.') — captured prior to KoraNest → Dwellingly rebrand",
+        altText: "Dwellingly public landing page hero",
+        kind: "cover",
+        isFeatured: true,
+        order: 0,
+      },
+      {
+        id: "dwellingly-landlord-dash",
+        url: "/assets/aistudio/koranest4_0167e3c9.PNG",
+        caption: "Landlord Portfolio Overview tracking occupancy, expected/collected/outstanding rent & manual NIP transfer review queue (pre-rebrand UI)",
+        altText: "Dwellingly landlord portfolio overview dashboard",
+        kind: "dashboard",
+        isFeatured: false,
+        order: 1,
+      },
+      {
+        id: "dwellingly-onboarding",
+        url: "/assets/aistudio/koranest3_5c3763c8.PNG",
+        caption: "Multi-role account creation for Landlords, Tenants, Property Seekers, and Property Managers (pre-rebrand UI)",
+        altText: "Dwellingly multi-role account onboarding screen",
+        kind: "desktop",
+        isFeatured: false,
+        order: 2,
+      },
+      {
+        id: "dwellingly-mobile-landlord",
+        url: "/assets/aistudio/Koranest2_13aff9df.PNG",
+        caption: "Mobile landlord & agency flow highlighting Nigerian bank settlement and audited manager delegation (pre-rebrand UI)",
+        altText: "Dwellingly mobile landlord interface",
+        kind: "mobile",
+        isFeatured: false,
+        order: 3,
+      },
+    ],
+    technologies: [
+      "React & TypeScript",
+      "Nigerian Rental & Ledger Workflows",
+      "Paystack & Manual NIP Verification Flows",
+      "Multi-Role Access Architecture",
+      "AI-Assisted Property Information",
+    ],
+    disclaimerNote:
+      "Live at dwellingly.ai.studio and actively under development. Screenshots above show the live interface captured under its former name (KoraNest) prior to the Dwellingly rebrand.",
+    links: [{ label: "Visit dwellingly.ai.studio", url: "https://dwellingly.ai.studio/" }],
+    overview:
+      "Dwellingly (formerly KoraNest) is a live Nigerian rental infrastructure and property management platform designed to replace scattered WhatsApp threads and spreadsheets for landlords, tenants, property seekers, and residential communities. While live and usable at dwellingly.ai.studio, several workflows remain under active development.",
+    problemStatement:
+      "Nigerian rental management relies heavily on fragmented WhatsApp chats, unverified transfer screenshots, manual spreadsheet rent tracking, and informal caretaker delegation without audit trails.",
+    targetUsers:
+      "Nigerian landlords, real estate agencies, delegated property managers, tenants, property seekers, and residential neighbourhood associations.",
+    motivation:
+      "Bring structured operational accountability, verifiable rent reconciliation, and permanent occupancy records to everyday Nigerian housing.",
+    designApproach:
+      "Multi-role workspace architecture separating Marketplace Discovery, Landlord Portfolio & Rent Reconciliation, Tenant Schedules & Receipts, Audited Property Manager Delegation, and Verified Residential Communities.",
+    keyFeatures: {
+      implemented: [
+        "Live deployed web platform at dwellingly.ai.studio with role-based onboarding (Landlord, Tenant, Property Seeker, Property Manager)",
+        "Landlord portfolio overview: multi-building & unit tracking, expected/collected/outstanding rent ledgers, and expiring tenancy visibility",
+        "Manual NIP bank transfer submission & statement review queue before issuing official receipts, plus maintenance request tracking",
+      ],
+      developing: [
+        "Paystack online payment checkout integration alongside manual bank transfer reconciliation",
+        "Full tenant rent schedules, downloadable receipt archives, and permanent tenancy/occupancy histories",
+        "Granular property manager delegation permission controls and maintenance expense net-cashflow tracking",
+      ],
+      planned: [
+        "Expanded verified LGA/residential community neighbourhood forums and AI-assisted property & rental information",
+      ],
+    },
+    challenges: [
+      "Designing payment reconciliation that handles both Nigerian manual NIP bank transfers and digital card/gateway settlement cleanly without false ledger credits.",
+      "Coordinating permissions cleanly across landlords, delegated managers, and tenants.",
+    ],
+    tradeoffs: [
+      "Built explicit manual transfer approval queues before ledger credit rather than assuming instant automated settlement for all Nigerian rent transfers.",
+    ],
+    lessonsLearned: [
+      "Real-world Nigerian property software must model manual bank transfer verification and caretaker delegation first.",
+    ],
+    futureImprovements: [
+      "Upload updated Dwellingly-branded screenshots once the domain rebrand rollout completes across all screens.",
+    ],
+    missingVerificationItems: [
+      "Refresh screenshots after Dwellingly header branding replaces legacy KoraNest captures; confirm live Paystack and AI module readiness.",
+    ],
+  },
+
+  // ========================
+  // C. BUSINESS TECHNOLOGY & INFRASTRUCTURE
+  // ========================
+  {
+    id: "datamesolution-evolution",
+    title: "Datamesolution Technologies — Platform Evolution",
+    subtitle:
+      "Infrastructure & Reliability Evolution: datamesolution.com → datamesolution.ng",
+    portfolioSection: "business-infra",
+    category: "Business Technology",
+    tags: ["FinTech", "Business Technology", "Software Development"],
+    status: "Live",
+    publishState: "published",
+    featured: true,
+    year: "August 2021 – Present",
+    role: "Founder, CEO & Digital Product Lead",
+    summary:
+      "Real-world Nigerian digital services infrastructure reaching 13,840 users (as of December 2026) and 1,000+ separate Google Play Store downloads—evolving from datamesolution.com to datamesolution.ng with stronger transaction reliability, fallback thinking, structured data plans, and WhatsApp integration.",
+    liveUrl: "https://datamesolution.ng/",
+    secondaryUrl: "https://datamesolution.com/",
+    mockupType: "datamesolution-evolution",
+    isConceptualMockup: true,
+    verificationTier: "User-Confirmed",
+    layoutStyle: "before-after",
+    gallery: [],
+    technologies: [
+      "Web Platforms (.com & .ng)",
+      "Mobile Applications & Admin Systems",
+      "Payment & Virtual Account Workflows",
+      "Multi-Provider Fallback Concepts",
+      "WhatsApp Bot & Educational PIN Flows",
+    ],
+    links: [
+      { label: "New Platform (.ng)", url: "https://datamesolution.ng/" },
+      { label: "Original Platform (.com)", url: "https://datamesolution.com/" },
+    ],
+    overview:
+      "Managed continuously since August 2021, Datamesolution Technologies operates across web, mobile applications, and administrative reconciliation systems for Nigerian consumers and resellers. Growth milestones: reached 5,000 users in 2023, 10,000 users in 2025, and 13,840 users as of December 2026, alongside 1,000+ Google Play Store downloads tracked separately.",
+    problemStatement:
+      "In high-volume VTU and digital utility commerce, single-provider dependency and silent transaction failures create customer frustration, manual reconciliation overhead, and lost trust.",
+    targetUsers:
+      "Nigerian everyday subscribers, students, and local digital service resellers purchasing data bundles, airtime, cable TV, electricity tokens, educational PINs, and recharge card printing.",
+    motivation:
+      "Transitioning from basic service delivery on datamesolution.com to stronger operational resilience, cleaner service categorization, and failure-aware transaction workflows on datamesolution.ng.",
+    designApproach:
+      "Treated software beyond surface UI: organized categorized data plans, streamlined token and educational PIN generation, integrated WhatsApp bot touchpoints, and structured transaction fallback thinking where supported across providers.",
+    keyFeatures: {
+      implemented: [
+        "Original platform (datamesolution.com) maintained alongside newer datamesolution.ng",
+        "13,840 reported users (as of December 2026; 5,000 in 2023 → 10,000 in 2025) and 1,000+ Play Store downloads (separate metric)",
+        "Mobile data, airtime, cable TV, electricity tokens, educational PINs, bulk SMS & recharge card printing",
+        "Virtual account funding, wallet ledger, referral/reseller tiers, and administrative tracking",
+      ],
+      developing: [
+        "Transaction fallbacks, improved handling of failed/interrupted transactions, and multi-provider fallback mechanisms where supported",
+        "WhatsApp bot integration, improved token/PIN generation, and better categorized data plans",
+      ],
+      planned: [
+        "Automated anomaly detection and predictive operational monitoring across service endpoints",
+      ],
+    },
+    challenges: [
+      "Handling partial or timed-out upstream telecom responses without double-charging user wallets.",
+      "Coordinating payment gateway webhooks, service providers, and customer support transparently.",
+    ],
+    tradeoffs: [
+      "Maintained the proven datamesolution.com platform live for existing customers while rolling out architectural and UX improvements on datamesolution.ng.",
+    ],
+    lessonsLearned: [
+      "Operational resilience, clear failure states, and business continuity matter as much as frontend polish.",
+      "Observing recurring platform bottlenecks sparked my M.Tech interest in predictive anomaly detection for critical systems.",
+    ],
+    futureImprovements: [
+      "Upload side-by-side screenshots comparing datamesolution.com and datamesolution.ng in Admin Media Studio.",
+    ],
+    missingVerificationItems: [
+      "Upload screenshots of both datamesolution.com and datamesolution.ng to illustrate the evolution.",
+      "Confirm which specific multi-provider fallback routes are live in production vs. staged.",
+    ],
+  },
+
+  // ========================
+  // B. PRODUCTS UNDER DEVELOPMENT
+  // ========================
+  {
+    id: "mentorgrid",
+    title: "MentorGrid",
+    subtitle: "Frontend Development Tutorial & Guided Learning Platform",
+    portfolioSection: "under-development",
+    category: "EdTech",
+    tags: ["EdTech", "Software Development", "Product Design"],
+    status: "In Development",
+    publishState: "published",
+    featured: false,
+    year: "2026 – Present",
+    role: "Creator, Curriculum Designer & Frontend Developer",
+    summary:
+      "A frontend development tutorial and structured learning platform currently under development—turning classroom mentoring experience into guided HTML, CSS, JavaScript, and UI layout progression.",
+    mockupType: "mentorgrid",
+    isConceptualMockup: true,
+    layoutStyle: "editorial-gallery",
+    gallery: [],
+    technologies: ["HTML5 & CSS3", "JavaScript", "React", "Curriculum Architecture"],
+    links: [],
+    overview:
+      "MentorGrid is currently under active development to give aspiring frontend developers a clear, scaffolded path through markup, layout, responsive systems, and interactive state—complementing live cohort instruction.",
+    problemStatement:
+      "New developers often jump between fragmented tutorials without structured feedback or progressive milestone checks.",
+    targetUsers:
+      "Beginner frontend learners, interns, and tech cohort participants building foundational web engineering skills.",
+    motivation:
+      "Informed directly by mentoring 100+ aspiring developers and 3MTT fellows at Kinplus Technologies.",
+    designApproach:
+      "Clean, distraction-free lesson pacing pairing readable concepts with hands-on build checkpoints. Clearly marked as UNDER DEVELOPMENT.",
+    keyFeatures: {
+      implemented: ["Product vision, educational structure, and initial interface layouts"],
+      developing: ["Interactive lesson modules and practical frontend exercise flows"],
+      planned: ["Progress tracking, mentor review checkpoints, and public beta launch"],
+    },
+    challenges: ["Sequencing exercises so beginners build confidence before tackling complex JS state."],
+    tradeoffs: ["Focusing on foundational clarity and real exercises before adding heavy gamification."],
+    lessonsLearned: ["Great developer education removes ambiguity about 'what to build next'."],
+    futureImprovements: ["Upload MentorGrid UI screenshots and attach repository/preview links when ready."],
+    missingVerificationItems: [
+      "Upload actual MentorGrid screenshots and curriculum documentation in Admin Studio.",
+    ],
+  },
+  {
+    id: "skillpath-ai",
+    title: "SkillPath AI",
+    subtitle: "Personalized AI Learning & Skill Mastery Architecture",
+    portfolioSection: "under-development",
+    category: "AI and Intelligent Applications",
+    tags: ["AI and Intelligent Applications", "EdTech"],
+    status: "In Development",
+    publishState: "published",
+    featured: false,
+    year: "2026 – Present",
+    role: "Creator & System Architect",
+    summary:
+      "An AI-powered personalized skill mastery platform in development starting with beginner web development—architected around Next.js, FastAPI, Neon PostgreSQL, and open-model LLM APIs.",
+    mockupType: "skillpath",
+    isConceptualMockup: true,
+    layoutStyle: "hero-split",
+    gallery: [],
+    technologies: ["Next.js", "FastAPI (Python)", "PostgreSQL (Neon)", "Groq & Gemini Fallback"],
+    links: [],
+    overview:
+      "SkillPath AI pairs structured developer mastery maps with FastAPI + PostgreSQL state tracking and LLM-guided diagnostic feedback.",
+    problemStatement:
+      "Self-taught beginners struggle to diagnose specific conceptual gaps across HTML, CSS, and JavaScript.",
+    targetUsers: "Beginner web developers and self-paced technical learners.",
+    motivation: "Scaling personalized instructor feedback with Python backend orchestration.",
+    designApproach: "Milestone skill trees backed by deterministic progress state and constrained AI hints.",
+    keyFeatures: {
+      implemented: ["System architecture and beginner web curriculum taxonomy"],
+      developing: ["FastAPI + Groq/Gemini tutoring service and Neon PostgreSQL persistence"],
+      planned: ["Interactive browser code runner and cohort analytics"],
+    },
+    challenges: ["Preventing the AI assistant from simply giving away answers instead of coaching."],
+    tradeoffs: ["Selected Python FastAPI to build rigorous backend AI engineering experience."],
+    lessonsLearned: ["Clear rubric constraints dramatically improve educational AI responses."],
+    futureImprovements: ["Deploy public alpha and link GitHub repository."],
+  },
+
+  // ========================
+  // D. UX/UI DESIGN & PROTOTYPE PROJECTS
+  // ========================
+  {
+    id: "dreamfund",
+    title: "DreamFund",
+    subtitle: "FinTech Savings & Goal-Funding Experience Prototype",
+    portfolioSection: "ux-prototype",
+    category: "UX/UI Prototypes",
+    tags: ["Product Design", "UX/UI Prototypes", "FinTech"],
+    status: "Prototype",
+    publishState: "published",
+    featured: false,
+    year: "2025",
+    role: "Product & UX/UI Designer",
+    summary:
+      "A FinTech product design prototype exploring intuitive goal-based savings, transparent progress tracking, and low-friction mobile flows.",
+    mockupType: "ux-dreamfund",
+    isConceptualMockup: true,
+    layoutStyle: "laptop-mobile",
+    gallery: [],
+    technologies: ["Figma", "User Flows", "Wireframing", "UI Design System", "Prototyping"],
+    links: [],
+    overview:
+      "DreamFund is a product design prototype addressing how young earners and students plan, fund, and stay committed to targeted financial milestones.",
+    problemStatement:
+      "Many financial apps feel intimidating or transactional rather than guiding users clearly toward personal savings goals.",
+    targetUsers: "Young professionals, students, and first-time digital savers.",
+    motivation:
+      "Applied human-centered design principles from product design training to create an approachable FinTech onboarding and goal-tracking flow.",
+    designApproach:
+      "Clean card hierarchy, clear milestone progress visualization, and calm confirmation steps.",
+    uxDetails: {
+      designChallenge:
+        "Make financial commitment feel transparent, motivating, and effortless on small mobile screens.",
+      designObjectives: [
+        "Simplify goal creation into under 3 focused steps",
+        "Surface clear deposit cadence and maturity visibility",
+        "Maintain strong contrast and legible numeric hierarchy",
+      ],
+      userJourney:
+        "Onboarding → Goal Selection → Target & Schedule Setup → Funding Confirmation → Milestone Dashboard.",
+      wireframesNote:
+        "Structured via low-fidelity flow sketches before moving into high-contrast Figma frames (upload wireframe & final shots in Admin Media Studio).",
+      desktopMobileNote:
+        "Designed mobile-first with responsive web summary views.",
+      designDecisions: [
+        "Used tabular numbers and concise goal cards to avoid overwhelming new users with dense charts.",
+      ],
+    },
+    keyFeatures: {
+      implemented: ["Figma prototype flows and visual UI system (awaiting screenshot/link upload)"],
+      developing: ["Case study media gallery curation"],
+      planned: ["Publish interactive Figma prototype link"],
+    },
+    challenges: ["Balancing motivational feedback with serious financial clarity."],
+    tradeoffs: ["Kept secondary settings tucked away so the primary goal-funding path stays uncluttered."],
+    lessonsLearned: ["Clear microcopy in financial confirmation screens reduces user hesitation."],
+    futureImprovements: ["Attach Figma prototype link and desktop/mobile renders in Admin Studio."],
+    missingVerificationItems: ["Upload DreamFund screenshots and add Figma prototype URL."],
+  },
+  {
+    id: "brainbench-website",
+    title: "Brainbench Website",
+    subtitle: "EdTech & Training Institution Web Experience Prototype",
+    portfolioSection: "ux-prototype",
+    category: "UX/UI Prototypes",
+    tags: ["Product Design", "UX/UI Prototypes", "EdTech"],
+    status: "Prototype",
+    publishState: "published",
+    featured: false,
+    year: "2025",
+    role: "UX/UI Designer & Content Strategist",
+    summary:
+      "A web design prototype reimagining information architecture, program discovery, and learner enrollment clarity for Brainbench—grounded in firsthand teaching and content leadership experience.",
+    mockupType: "ux-brainbench",
+    isConceptualMockup: true,
+    layoutStyle: "laptop-mobile",
+    gallery: [],
+    technologies: ["Figma", "Information Architecture", "Responsive Web Design", "Content Strategy"],
+    disclaimerNote: "UX/UI Website Prototype — distinct from any externally deployed institutional site.",
+    links: [],
+    overview:
+      "Drawing from my time as Digital Literacy Instructor, CBT Technician, and Project Support at Brainbench Technology, I designed a clear website prototype organizing bootcamps, CBT services, and partner initiatives.",
+    problemStatement:
+      "Prospective learners and institutional partners needed a clearer way to understand training tracks, schedules, and CBT examination readiness.",
+    targetUsers: "Prospective tech learners, NYSC/bootcamp cohorts, and institutional training partners.",
+    motivation:
+      "Combine firsthand knowledge of learner questions at Brainbench with structured web UX architecture.",
+    designApproach:
+      "Clear program taxonomy, trustworthy proof placement, and mobile-friendly inquiry paths.",
+    uxDetails: {
+      designChallenge:
+        "Organize diverse offerings (digital literacy, UI/UX bootcamps, CBT center services) without confusing first-time visitors.",
+      designObjectives: [
+        "Establish a clear visual hierarchy between student programs and institutional services",
+        "Highlight real training outcomes without clutter",
+        "Provide responsive desktop and mobile navigation",
+      ],
+      userJourney:
+        "Homepage Value Proposition → Program Track Selection → Curriculum Overview → Registration / Contact.",
+      wireframesNote: "Structured section wireframes prioritizing program scanability.",
+      desktopMobileNote: "Responsive multi-column desktop grid collapsing cleanly to single-column mobile.",
+      designDecisions: [
+        "Separated student training tracks from CBT center technical offerings using distinct editorial sections.",
+      ],
+    },
+    keyFeatures: {
+      implemented: ["Complete website UX/UI prototype concept"],
+      developing: ["Responsive gallery assets"],
+      planned: ["Add Figma prototype link and screenshot comparisons"],
+    },
+    challenges: ["Presenting both community education and enterprise CBT infrastructure harmoniously."],
+    tradeoffs: ["Prioritized clear program pathways over decorative animations."],
+    lessonsLearned: ["Content architecture is half of web UX design."],
+    futureImprovements: ["Upload desktop & mobile prototype frames in Admin Media Studio."],
+    missingVerificationItems: ["Upload Brainbench prototype screenshots and Figma link."],
+  },
+  {
+    id: "airbnb-landing-redesign",
+    title: "Airbnb Landing Page",
+    subtitle: "Visual Hierarchy & Editorial Travel Interface Exercise",
+    portfolioSection: "ux-prototype",
+    category: "UX/UI Prototypes",
+    tags: ["Product Design", "UX/UI Prototypes"],
+    status: "Prototype",
+    publishState: "published",
+    featured: false,
+    year: "2024 – 2025",
+    role: "UI/UX Designer",
+    summary:
+      "A web interface design exercise exploring layout composition, search-bar prominence, imagery balance, typography, and responsive travel discovery flows.",
+    mockupType: "ux-airbnb",
+    isConceptualMockup: true,
+    layoutStyle: "before-after",
+    gallery: [],
+    technologies: ["Figma", "Layout Grid Systems", "Typography Hierarchy", "Responsive UI"],
+    disclaimerNote: "Independent UI/UX design exercise — not affiliated with Airbnb.",
+    links: [],
+    overview:
+      "An intentional landing page design study focused on how travel marketplaces balance aspirational photography with immediate destination and date filtering.",
+    problemStatement:
+      "Practicing disciplined visual hierarchy, spatial rhythm, and responsive card framing in image-heavy consumer interfaces.",
+    targetUsers: "Design portfolio reviewers and product teams evaluating visual craft.",
+    motivation: "Sharpening editorial grid discipline, spacing math, and consumer search UX.",
+    designApproach: "Clean whitespace ratios, scannable card metadata, and prominent search affordance.",
+    uxDetails: {
+      designChallenge: "Prevent rich listing imagery from competing with search usability.",
+      designObjectives: [
+        "Anchor the viewport around destination search and curated stays",
+        "Maintain crisp typographic hierarchy over photography",
+        "Adapt cleanly from wide desktop grids to touch-friendly mobile cards",
+      ],
+      userJourney: "Hero Search → Category Browse → Featured Destination Card → Listing Preview.",
+      wireframesNote: "12-column desktop grid with consistent aspect-ratio photo containers.",
+      desktopMobileNote: "Desktop search bar refines into compact mobile trigger.",
+      designDecisions: [
+        "Used subtle hairline borders and unboxed metadata lines to keep focus on listing photography.",
+      ],
+    },
+    keyFeatures: {
+      implemented: ["Landing page UI exercise"],
+      developing: ["High-resolution showcase upload"],
+      planned: ["Upload desktop & mobile screens via Admin Studio"],
+    },
+    challenges: ["Keeping contrast accessible where text interacts with photography."],
+    tradeoffs: ["Focused on the primary discovery landing flow rather than full checkout states."],
+    lessonsLearned: ["Consistent aspect ratios and restraint in card metadata create instant polish."],
+    futureImprovements: ["Upload actual Figma exports in Admin Media Studio."],
+    missingVerificationItems: ["Upload Airbnb landing page exercise screenshots."],
+  },
+  {
+    id: "piggyvest-redesign",
+    title: "PiggyVest Landing Page Redesign",
+    subtitle: "Unofficial FinTech Concept & Conversion-Focused Exploration",
+    portfolioSection: "ux-prototype",
+    category: "UX/UI Prototypes",
+    tags: ["Product Design", "UX/UI Prototypes", "FinTech"],
+    status: "Prototype",
+    publishState: "published",
+    featured: false,
+    year: "2025",
+    role: "UI/UX Designer",
+    summary:
+      "An unofficial landing page redesign exploration examining how Nigerian digital savings products can communicate trust, security, and savings plans with sharper conversion hierarchy.",
+    mockupType: "ux-piggyvest",
+    isConceptualMockup: true,
+    layoutStyle: "before-after",
+    gallery: [],
+    technologies: ["Figma", "Conversion UX", "FinTech Communication", "Responsive Web Design"],
+    disclaimerNote:
+      "Unofficial Concept / Independent Design Exploration — not an official PiggyVest project.",
+    links: [],
+    overview:
+      "An independent FinTech UX exploration rethinking hero value communication, savings product storytelling, and trust reinforcement on PiggyVest's public landing experience.",
+    problemStatement:
+      "FinTech landing pages often accumulate competing product banners over time, diluting the first-time user's understanding of where to start.",
+    targetUsers: "First-time Nigerian digital savers and investors evaluating platform trustworthiness.",
+    motivation:
+      "Analyze and refine real-world Nigerian FinTech communication, visual hierarchy, and conversion flow.",
+    designApproach:
+      "Clear above-the-fold positioning, structured savings-tier storytelling, and restrained trust cues.",
+    uxDetails: {
+      designChallenge:
+        "Communicate multiple savings/investment features while preserving a single dominant focal CTA.",
+      designObjectives: [
+        "Clarify above-the-fold value proposition and primary CTA",
+        "Improve scannability of core savings plans",
+        "Elevate security and social proof positioning",
+      ],
+      userJourney: "Hero Promise → Savings Plan Exploration → Trust & Security Proof → Account CTA.",
+      wireframesNote: "Focused on before-and-after hierarchy comparison.",
+      desktopMobileNote: "Evaluated both 1440px desktop composition and mobile CTA reachability.",
+      designDecisions: [
+        "Consolidated competing visual cards into a paced editorial rhythm with clearer typographic contrast.",
+      ],
+    },
+    keyFeatures: {
+      implemented: ["Unofficial redesign concept and layout system"],
+      developing: ["Before-and-after visual presentation gallery"],
+      planned: ["Add Figma prototype link and screen captures"],
+    },
+    challenges: ["Respecting recognizable brand energy while simplifying visual density."],
+    tradeoffs: ["Prioritized clarity for new savers over showcasing every secondary product at once."],
+    lessonsLearned: ["Conversion design depends heavily on removing cognitive friction above the fold."],
+    futureImprovements: ["Upload before-and-after comparison frames in Admin Media Studio."],
+    missingVerificationItems: ["Upload PiggyVest redesign screenshots and prototype link."],
   },
 ];
 
 export const COMPACT_PROJECTS: CompactProject[] = [
-  {
-    id: "mtech-thesis",
-    title: "Agentic AI Framework for Precision Crop Management",
-    category: "M.Tech Thesis Research · FUTA",
-    status: "Academic Research",
-    description:
-      "Working title: 'Agentic AI framework for precision crop management and resource optimization in Southwestern Nigeria.' Designing a multi-agent system integrating public soil/weather data and FAO-56 evapotranspiration methods.",
-    stackNote: "Python · Multi-Agent Systems · FAO-56 Agronomic Modeling · Public Soil & Weather Data",
-  },
   {
     id: "ajo-thrift",
     title: "Ajo & Association Thrift App",
@@ -476,22 +989,257 @@ export const COMPACT_PROJECTS: CompactProject[] = [
   },
   {
     id: "self-healing",
-    title: "Self-Healing",
-    category: "AI / Systems Exploration",
+    title: "Self-Healing Project",
+    category: "AI / Predictive Systems Exploration",
     status: "In Development",
     description:
-      "Early-stage software exploration currently in development; technical scope and architecture summary pending final documentation.",
-    stackNote: "In Progress · Scope Documentation Pending",
+      "Ongoing engineering exploration aligned with interest in predictive fault detection and resilient systems; exact technical scope and architecture pending documentation.",
+    stackNote: "Ongoing · Details & Repository Pending Owner Documentation",
+  },
+  {
+    id: "action-ai",
+    title: "ActionAI (Talent Nation Challenge)",
+    category: "AI Productivity Concept",
+    status: "Concept",
+    description:
+      "Explored during the Talent Nation AI Rebuild Challenge to convert unstructured conversations into structured tasks, deadlines, commitments, follow-ups, and open questions.",
+    stackNote: "Structured LLM Extraction · JSON Schemas",
   },
   {
     id: "davimart",
     title: "Davimart Provisions",
     category: "Retail Operations & Community Access · Ekiti State",
-    status: "Live Product",
+    status: "Live",
     description:
-      "Established and operated a community retail venture supplying everyday provisions at accessible prices in Ekiti State, building foundational expertise in inventory, pricing, and customer trust.",
+      "Managed daily operations, inventory, and pricing for a community retail venture supplying everyday provisions at affordable prices in Ekiti State (2015–2025).",
     stackNote: "Retail Operations · Inventory · Customer Experience",
     url: "https://g.co/kgs/bE9Bzdv",
+  },
+];
+
+export const RESEARCH_ITEMS: ResearchItem[] = [
+  {
+    id: "lassa-fever-mobile-alert",
+    title: "Mobile Alert System for Disseminating Lassa Fever Outbreak Information",
+    category: "Public Health Informatics & Mobile Systems",
+    classification: "B.Tech Group Project",
+    academicInstitution: "Federal University of Technology, Akure (FUTA)",
+    department: "Computer Science, School of Computing",
+    qualification: "Bachelor of Technology (B.Tech) in Computer Science",
+    authors: "Okereke David Chidozie (Project Coordinator & Project Writer) & Group Co-Authors",
+    myContribution:
+      "Project coordinator and project writer (user-confirmed). Group project co-author.",
+    completionDate: "December 2023",
+    status: "Research Completed",
+    publishState: "published",
+    isPrivate: false,
+    verificationTier: "User-Confirmed",
+    abstract:
+      "The project proposes a mobile alert system for disseminating Lassa fever outbreak information and supporting outbreak prediction. It explores the use of machine learning, a structured database, and a notification web service to distribute verified alerts through SMS, email, in-app notifications, and push notifications to the general public and health authorities.",
+    plainSummary:
+      "Proposed a multi-channel mobile alert architecture and outbreak-prediction exploration using machine learning and notification web services to deliver Lassa fever updates via SMS, email, in-app, and push channels.",
+    researchProblem:
+      "During public health outbreaks, fragmented or slow official communication forces communities to rely on informal rumours and delays coordinated response from health authorities.",
+    objectives: [
+      "Propose a mobile alert system architecture for disseminating verified Lassa fever outbreak information",
+      "Explore machine learning concepts to support outbreak prediction alongside a central database",
+      "Design multi-channel notification delivery via SMS, email, in-app, and push notifications for the general public and health authorities",
+    ],
+    methodology:
+      "System architecture design combining a central database, machine learning prediction exploration, and a notification web service across mobile and messaging channels.",
+    tools: [
+      "Mobile Alert Architecture",
+      "Machine Learning (Exploratory)",
+      "Notification Web Service (SMS, Email, Push, In-App)",
+      "Database Systems",
+    ],
+    keyFindings: [
+      "Structured multi-channel notification design addresses alert delivery delays across both internet-connected and SMS-reliant audiences.",
+      "System proposed for public health awareness and prediction support; not claimed as clinically validated or publicly deployed pending full-report confirmation.",
+    ],
+    contribution:
+      "Coordinated the group effort and served as project writer, delivering a structured academic design study that motivated subsequent postgraduate interest in predictive data systems.",
+    driveUrl: "",
+    missingFlag: "Attach verified Google Drive link for the full B.Tech project report in Admin Studio.",
+  },
+  {
+    id: "agentic-crop-management-mtech",
+    title:
+      "Development of a Multi-Agent System Framework for Precision Crop Management and Resource Optimization in Southwestern Nigeria",
+    category: "Agentic AI & Precision Agriculture",
+    classification: "M.Tech Research Project",
+    academicInstitution: "Federal University of Technology, Akure (FUTA)",
+    department: "Information Technology, School of Computing",
+    qualification: "Master of Technology (M.Tech) in Information Technology",
+    authors: "Okereke David Chidozie and Gboyega Adeolu Ademola",
+    supervisor: "Dr. Akinbo Racheal",
+    myContribution:
+      "Built the research and technical implementation; co-author Gboyega Adeolu Ademola reviewed and assisted with funding (user-confirmed).",
+    completionDate: "June 2026",
+    status: "In Progress",
+    publishState: "published",
+    isPrivate: false,
+    verificationTier: "Extracted from Research Document",
+    abstract:
+      "The study proposes and evaluates a Multi-Agent System framework for precision crop management and resource optimization tailored to Southwestern Nigeria. Using Design Science Research methodology, Python, SPADE, FIPA standards, and a Blackboard communication model, four cooperating agents (Soil Monitoring Agent, Weather Prediction Agent, Decision-Orchestration Agent, and Actuator Control Agent) coordinate agronomic resource decisions. Per the supplied research abstract (pending check against full thesis document), reported experimental figures indicate a 23.4% reduction in water usage, 19.7% reduction in fertilizer consumption, and 14.2% increase in maize yield index.",
+    plainSummary:
+      "M.Tech thesis co-authored under Dr. Akinbo Racheal designing a 4-agent Python/SPADE/FIPA Blackboard framework (Soil Monitoring, Weather Prediction, Decision-Orchestration, Actuator Control) for precision agriculture in Southwestern Nigeria.",
+    researchProblem:
+      "Agricultural resource management in Southwestern Nigeria faces inefficient water and fertilizer allocation due to fragmented soil, climate, and agronomic decision signals.",
+    objectives: [
+      "Architect four cooperating agents (Soil Monitoring, Weather Prediction, Decision-Orchestration, Actuator Control) using SPADE and FIPA standards",
+      "Coordinate inter-agent reasoning via a shared Blackboard communication model",
+      "Evaluate resource optimization under Design Science Research methodology tailored to Southwestern Nigeria",
+    ],
+    methodology:
+      "Design Science Research methodology implementing a Python multi-agent framework using SPADE, FIPA agent standards, and a Blackboard communication architecture.",
+    tools: [
+      "Python",
+      "SPADE",
+      "FIPA Standards",
+      "Blackboard Communication Model",
+      "Design Science Research",
+    ],
+    keyFindings: [
+      "Cooperating 4-agent architecture: Soil Monitoring Agent, Weather Prediction Agent, Decision-Orchestration Agent, and Actuator Control Agent.",
+      "Per supplied abstract (verify against full thesis document before promoting as headline statistics): 23.4% reduction in water usage, 19.7% reduction in fertilizer consumption, and 14.2% increase in maize yield index.",
+    ],
+    contribution:
+      "Led research design and technical implementation under the supervision of Dr. Akinbo Racheal, demonstrating applied agentic AI engineering for regional agricultural sustainability.",
+    driveUrl: "",
+    missingFlag: "Attach Google Drive thesis link and cross-check abstract experimental figures against the full research document.",
+  },
+  {
+    id: "database-performance-tuning-term-paper",
+    title:
+      "A Framework for Database Performance Tuning and Query Optimization in Nigerian Enterprise Systems",
+    category: "Database Systems & Enterprise Architecture",
+    classification: "M.Tech Term Paper (Secondary Research)",
+    academicInstitution: "Federal University of Technology, Akure (FUTA)",
+    department: "Information Technology",
+    qualification: "Master of Technology (M.Tech) in Information Technology",
+    authors: "Okereke David Chidozie",
+    myContribution: "Sole author — secondary research and conceptual framework design.",
+    completionDate: "2 March 2026",
+    status: "Research Completed",
+    publishState: "published",
+    isPrivate: false,
+    verificationTier: "Extracted from Research Document",
+    abstract:
+      "This term paper proposes a conceptual framework for database performance tuning and query optimization in high-traffic Nigerian enterprise systems. Based on secondary research, it examines physical schema design, indexing strategies, cost-based query transformation, logical query restructuring, and buffer cache management.",
+    plainSummary:
+      "Conceptual M.Tech term paper synthesizing physical schema design, indexing strategies, cost-based query transformation, logical restructuring, and buffer cache management for high-traffic Nigerian enterprise databases.",
+    researchProblem:
+      "High-traffic enterprise platforms in Nigeria face latency bottlenecks and resource contention when database schemas, indexes, and query execution plans are poorly tuned.",
+    objectives: [
+      "Synthesize physical schema design and indexing strategies for high-throughput workloads",
+      "Examine cost-based query transformation, logical query restructuring, and buffer cache management",
+      "Propose a structured conceptual optimization framework for Nigerian enterprise systems",
+    ],
+    methodology:
+      "Secondary literature synthesis and conceptual systems framework design (no live enterprise deployment or measured production benchmarks claimed).",
+    tools: [
+      "Physical Schema Design",
+      "Indexing Strategies",
+      "Cost-Based Query Transformation",
+      "Buffer Cache Management",
+    ],
+    keyFindings: [
+      "Structured multi-layer optimization checklist spanning logical query restructuring through physical storage and memory buffer tuning.",
+      "Classified strictly as a conceptual term paper based on secondary research rather than a deployed production solution.",
+    ],
+    contribution:
+      "Provides a grounded architectural reference connecting operational database bottlenecks with systematic tuning practices.",
+    driveUrl: "",
+    missingFlag: "Attach Google Drive link for the term paper PDF in Admin Studio.",
+  },
+  {
+    id: "iot-air-pollution-monitoring-futa",
+    title: "IoT-Based Air Pollution Monitoring System",
+    category: "Internet of Things (IoT) & Environmental Sensing",
+    classification: "M.Tech Term Paper (Proposed System / Design Study)",
+    academicInstitution: "Federal University of Technology, Akure (FUTA)",
+    department: "Information Technology",
+    courseCode: "IFT 807",
+    qualification: "Master of Technology (M.Tech) in Information Technology",
+    authors: "Okereke David Chidozie",
+    lecturer: "Dr Oyelade",
+    myContribution: "Sole author — proposed three-layer IoT system design study.",
+    completionDate: "14 February 2026",
+    status: "Research Completed",
+    publishState: "published",
+    isPrivate: false,
+    verificationTier: "Extracted from Research Document",
+    abstract:
+      "Completed for IFT 807 under Dr Oyelade, this paper explores a proposed IoT-based air pollution monitoring system for FUTA campus. It describes a three-layer architecture covering sensing, communication, and application layers using low-cost gas and particle sensors, microcontrollers, wireless communication, cloud monitoring, and real-time alert mechanisms.",
+    plainSummary:
+      "Proposed three-layer IoT architecture (sensing, communication, application) using low-cost gas/particulate sensors, microcontrollers, wireless telemetry, and cloud alerts for FUTA campus air quality monitoring.",
+    researchProblem:
+      "University campuses lack localized, continuous air quality visibility using affordable sensor hardware and automated cloud alerting.",
+    objectives: [
+      "Design a three-layer IoT architecture (sensing, communication, application) suited for campus monitoring",
+      "Specify low-cost gas/particle sensor and microcontroller integration with wireless cloud telemetry",
+      "Outline threshold-based environmental alerts without claiming physical campus-wide deployment",
+    ],
+    methodology:
+      "Conceptual IoT architecture and system design study (proposed design; does not imply a complete campus-wide sensor network has already been deployed).",
+    tools: [
+      "Three-Layer IoT Architecture",
+      "Gas & Particle Sensors",
+      "Microcontrollers",
+      "Wireless Telemetry & Cloud Alerts",
+    ],
+    keyFindings: [
+      "Demonstrates how low-cost sensor nodes can map cleanly to a modular sensing–communication–application cloud pipeline.",
+      "Classified strictly as a proposed system/design study rather than a deployed campus sensor network.",
+    ],
+    contribution:
+      "Documents practical IoT systems architecture fundamentals under IFT 807 coursework.",
+    driveUrl: "",
+    missingFlag: "Attach Google Drive link for the IFT 807 paper in Admin Studio.",
+  },
+  {
+    id: "infrastructure-population-predictive-draft",
+    title: "Predictive Anomaly Detection & Population/Infrastructure Data Systems",
+    category: "Data Science & Infrastructure Resilience (Research Draft)",
+    classification: "Draft Research Exploration",
+    academicInstitution: "Postgraduate Research Exploration",
+    completionDate: "Draft / Planned",
+    status: "Draft",
+    publishState: "draft",
+    isPrivate: true,
+    verificationTier: "Awaiting Evidence",
+    abstract:
+      "Research direction articulated in Statement of Purpose exploring statistical modeling, sensor/operational telemetry analysis, and anomaly detection for Nigerian infrastructure resilience and population-scale decision systems.",
+    plainSummary:
+      "Draft research track investigating predictive modeling and early anomaly detection for energy, urban, and population data systems.",
+    researchProblem:
+      "Many strategic Nigerian infrastructure systems rely on reactive maintenance and assumptions rather than predictive anomaly detection.",
+    objectives: [
+      "Explore statistical and machine learning anomaly detection over operational records",
+      "Build clear visual diagnostics supporting earlier preventive intervention",
+    ],
+    methodology: "Exploratory statistical analysis, anomaly detection modeling, and data visualization.",
+    tools: ["Python", "Statistical Analysis", "Machine Learning Foundations"],
+    keyFindings: ["Draft entry kept private until exact thesis/paper title and Drive link are supplied."],
+    contribution: "Draft research agenda.",
+    driveUrl: "",
+    missingFlag: "Draft/Private: Supply exact title and set to Published when ready.",
+  },
+];
+
+export const DEFAULT_INSIGHTS: PortfolioInsight[] = [
+  {
+    id: "sop-data-driven-systems",
+    title: "From Software Delivery to Predictive, Data-Driven Systems",
+    kind: "Article",
+    publishState: "published",
+    summary:
+      "Reflections from my Statement of Purpose on moving from building a Lassa fever alert app and operating Datamesolution toward AI and predictive decision-making.",
+    body: "Across my undergraduate project building a Mobile Alert System for Lassa fever outbreaks, managing transaction trends at Datamesolution Technologies, and supporting digital training at Brainbench Academy, one lesson stood out repeatedly: software interfaces alone are not enough when operational decisions rely on guesswork instead of data. That realization—paired with training in Python, Data Analytics, and Machine Learning—drives my transition from frontend and product engineering toward intelligent, data-driven systems.",
+    tags: ["AI Engineering", "Data Systems", "Career Journey"],
+    createdAt: "2026-04-01",
+    updatedAt: "2026-04-01",
   },
 ];
 
@@ -519,11 +1267,11 @@ export const EXPERIENCES: ExperienceItem[] = [
     location: "Nigeria · Remote / Founder-Led",
     track: "Professional",
     summary:
-      "Leading business strategy, digital product design, and platform operations for a Nigerian digital subscription and utility services platform.",
+      "Leading business strategy, digital product design, and multi-platform operations across datamesolution.com and datamesolution.ng.",
     highlights: [
-      "Built and scaled a multi-service digital platform serving 15,000+ users across mobile data, airtime, cable TV, electricity, bulk SMS, and exam result services.",
-      "Owned product UX decisions, feature roadmaps, virtual account wallet flows, and reseller/referral program improvements.",
-      "Coordinated external developers and API service providers while translating operational bottlenecks into clean product requirements.",
+      "Built and scaled a multi-service digital platform serving 13,840 users (reported December 2026; milestones: 5,000 in 2023 and 10,000 in 2025), alongside 1,000+ separate Google Play Store downloads.",
+      "Spearheaded platform evolution (datamesolution.ng) focusing on transaction reliability, failure handling, categorized data plans, and WhatsApp bot workflows.",
+      "Coordinated external developers and API providers while translating operational bottlenecks into clean product requirements.",
     ],
   },
   {
@@ -635,17 +1383,17 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         name: "HTML5, CSS3 & Responsive Design",
         evidenceLevel: "Production & Applied",
-        evidenceNote: "Taught to 100+ Kinplus learners & applied across web projects",
+        evidenceNote: "Taught to 100+ Kinplus learners & applied across live web apps",
       },
       {
         name: "JavaScript (ES6+) & TypeScript",
         evidenceLevel: "Working Knowledge",
-        evidenceNote: "Applied in frontend interfaces, CBT runners & portfolio systems",
+        evidenceNote: "Applied in Jambyte, Datamesolution Finance & portfolio interfaces",
       },
       {
         name: "React & Tailwind CSS",
         evidenceLevel: "Working Knowledge",
-        evidenceNote: "Component architecture, state management & design-system styling",
+        evidenceNote: "Component architecture, state management & editorial design systems",
       },
       {
         name: "Python Programming",
@@ -667,12 +1415,12 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         name: "UI/UX Design & Wireframing",
         evidenceLevel: "Production & Applied",
-        evidenceNote: "Axia Africa certified; applied across Datamesolution & BizMIO",
+        evidenceNote: "Axia Africa certified; applied in BizMIO, DreamFund & Brainbench",
       },
       {
         name: "Figma & Interactive Prototyping",
         evidenceLevel: "Production & Applied",
-        evidenceNote: "High-fidelity interfaces, component libraries & visual systems",
+        evidenceNote: "High-fidelity interfaces, component libraries & landing page systems",
       },
       {
         name: "User Research & Design Thinking",
@@ -694,17 +1442,17 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         name: "Google AI Studio & Gemini API",
         evidenceLevel: "Working Knowledge",
-        evidenceNote: "Exploring grounded tutoring & financial coaching workflows",
+        evidenceNote: "Integrated into live products & portfolio intelligence workflows",
       },
       {
         name: "Prompt Engineering & Structured Outputs",
         evidenceLevel: "Working Knowledge",
-        evidenceNote: "Applied in ActionAI extraction & SkillPath pedagogical constraints",
+        evidenceNote: "Applied in ActionAI extraction, Jambyte tutoring & Finance coaching",
       },
       {
-        name: "Multi-Agent & ML Foundations",
+        name: "Data Analytics & ML Foundations",
         evidenceLevel: "Active Study & Research",
-        evidenceNote: "ALX/AWS & Udacity certified; M.Tech precision agriculture thesis",
+        evidenceNote: "Coursera Data Science, ALX/AWS & Udacity certified; M.Tech thesis",
       },
       {
         name: "LLM API Exploration (Groq, OpenRouter)",
@@ -716,17 +1464,17 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: "product-business",
     category: "Product Strategy & Business Operations",
-    subtitle: "Connecting user problems, operations, and sustainable unit economics",
+    subtitle: "Connecting user problems, transaction reliability, and unit economics",
     skills: [
       {
         name: "Digital Product Management & Strategy",
         evidenceLevel: "Production & Applied",
-        evidenceNote: "4+ years leading Datamesolution Technologies (15,000+ users)",
+        evidenceNote: "4+ years leading Datamesolution Technologies (.com & .ng)",
       },
       {
-        name: "Requirements Gathering & Developer Coordination",
+        name: "Payment & Provider Failure Handling",
         evidenceLevel: "Production & Applied",
-        evidenceNote: "Translating operational bottlenecks into shipped platform updates",
+        evidenceNote: "Virtual accounts, ledger reconciliation & fallback workflow planning",
       },
       {
         name: "Data Reporting (Microsoft Excel & Google Workspace)",
@@ -778,7 +1526,7 @@ export const EDUCATION: EducationItem[] = [
     status: "Coursework Completed · Research / Thesis Stage",
     details: [
       "Focus Areas: Artificial Intelligence, Data Systems, Internet of Things (IoT), Software Systems, Digital Innovation.",
-      "Thesis (Working Title, In Progress): Agentic AI framework for precision crop management and resource optimization in Southwestern Nigeria — multi-agent system using public soil/weather data and FAO-56 methods.",
+      "M.Tech Research (June 2026): Development of a Multi-Agent System Framework for Precision Crop Management and Resource Optimization in Southwestern Nigeria — supervised by Dr. Akinbo Racheal.",
     ],
   },
   {
@@ -788,10 +1536,10 @@ export const EDUCATION: EducationItem[] = [
     period: "2019 – 2024",
     status: "Graduated · Second Class Upper Honours (2:1) · CGPA: 4.32 / 5.00",
     details: [
+      "Final Year Project: Mobile Alert System for Disseminating Lassa Fever Outbreak Information.",
       "MTN Foundation ICT Scholarship Recipient (2020–2024) for academic excellence and leadership.",
       "Federal Government Scholarship Board Award (2022–2023).",
       "Dean's List Recognition on four (4) occasions.",
-      "Relevant Coursework: Artificial Intelligence, Human-Computer Interaction, Networking Fundamentals, Cybersecurity.",
     ],
   },
 ];
@@ -804,6 +1552,8 @@ export const CERTIFICATIONS: CertificationItem[] = [
     year: "2025",
     status: "Completed",
     domain: "Design & Product",
+    publishState: "published",
+    description: "End-to-end user research, wireframing, Figma prototyping, and usability testing.",
   },
   {
     id: "udacity-ml",
@@ -812,6 +1562,8 @@ export const CERTIFICATIONS: CertificationItem[] = [
     year: "2025",
     status: "Completed",
     domain: "AI & Data",
+    publishState: "published",
+    description: "Foundational supervised/unsupervised learning and generative AI workflows.",
   },
   {
     id: "alx-aws-ml",
@@ -820,6 +1572,8 @@ export const CERTIFICATIONS: CertificationItem[] = [
     year: "2025",
     status: "Completed",
     domain: "AI & Data",
+    publishState: "published",
+    description: "Applied machine learning fundamentals and cloud AI service concepts.",
   },
   {
     id: "alx-aice",
@@ -828,14 +1582,18 @@ export const CERTIFICATIONS: CertificationItem[] = [
     year: "2024 – 2025",
     status: "Completed",
     domain: "AI & Data",
+    publishState: "published",
+    description: "AI productivity workflows, professional communication, and leadership habits.",
   },
   {
-    id: "coursera-google",
-    title: "UX Design Foundations, Cybersecurity, Python & Digital Marketing Courses",
+    id: "coursera-data",
+    title: "Data Analytics & Data Science Foundations, UX Design, Cybersecurity & Python",
     issuer: "Coursera & Google",
     year: "2023 – 2024",
     status: "Completed",
-    domain: "Design & Product",
+    domain: "AI & Data",
+    publishState: "published",
+    description: "Cross-disciplinary training in Python, data analysis, security essentials, and UX.",
   },
   {
     id: "cisco-suite",
@@ -844,6 +1602,8 @@ export const CERTIFICATIONS: CertificationItem[] = [
     year: "2023",
     status: "Completed",
     domain: "Software & Web",
+    publishState: "published",
+    description: "Programming fundamentals in Python and JavaScript plus cybersecurity and IoT principles.",
   },
   {
     id: "mtn-meta",
@@ -852,6 +1612,8 @@ export const CERTIFICATIONS: CertificationItem[] = [
     year: "2023",
     status: "Completed",
     domain: "Design & Product",
+    publishState: "published",
+    description: "Digital business strategy, product positioning, and SME operations.",
   },
   {
     id: "brainbench-cert",
@@ -860,6 +1622,8 @@ export const CERTIFICATIONS: CertificationItem[] = [
     year: "2024",
     status: "Completed",
     domain: "Software & Web",
+    publishState: "published",
+    description: "Applied web fundamentals and interface design workflows.",
   },
   {
     id: "google-ux-cert",
@@ -868,6 +1632,8 @@ export const CERTIFICATIONS: CertificationItem[] = [
     year: "Ongoing",
     status: "In Progress",
     domain: "Design & Product",
+    publishState: "published",
+    description: "Multi-course UX specialization covering research, wireframing, and high-fidelity prototypes.",
   },
 ];
 
@@ -880,7 +1646,7 @@ export const ACHIEVEMENTS = [
   {
     title: "Federal Government Scholarship Award",
     period: "2022 – 2023",
-    detail: "Federal Scholarship Board award recognizing outstanding undergraduate academic performance.",
+    detail: "Federal Scholarship Board (FSB) award recognizing outstanding undergraduate academic performance.",
   },
   {
     title: "4× Dean's List Recognition",
@@ -888,9 +1654,9 @@ export const ACHIEVEMENTS = [
     detail: "Sustained academic distinction across four semesters toward a 4.32/5.00 CGPA.",
   },
   {
-    title: "Nigeria Tech Expo Top 10 / Finalist",
-    period: "2021 / 2023 (Verify Year)",
-    detail: "Recognized among top national student/emerging technology project teams.",
+    title: "Nigeria Tech Expo — Top 10 Team (FUTA)",
+    period: "2023",
+    detail: "Recognized among the top 10 participating student technology teams at FUTA in 2023.",
   },
   {
     title: "Unity Bank Corpreneurship Challenge Participant",
@@ -930,82 +1696,86 @@ export const TESTIMONIALS: TestimonialItem[] = [
     avatar: "/avatars/marvellous.jpeg",
     quote:
       "Datamesolution gave students reliable access to affordable data and utility services when standard channels were costly and fragmented.",
-    context: "Note: Previous quote cited 'over 1000 users'; kept qualitatively without unverified count",
+    context: "Qualitative stakeholder feedback carried from previous portfolio",
   },
 ];
 
 export const DISCREPANCIES_AUDIT: DiscrepancyItem[] = [
   {
-    topic: "Undergraduate Degree Title (B.Tech vs B.Sc.)",
-    sourcesFound: "AI CV, MTN CV & Master Prompt list B.Tech; IT CV lists B.Sc.",
-    currentDisplay: "Displayed as B.Tech, Computer Science (FUTA standard)",
-    actionNeeded: "Confirm B.Tech across your IT CV so all resumes match your FUTA transcript.",
+    topic: "Dwellingly (formerly KoraNest) Product Identity & Live Domain",
+    tier: "User-Confirmed",
+    sourcesFound: "User-confirmed rename to Dwellingly (https://dwellingly.ai.studio) + 4 live UI screenshots.",
+    currentDisplay: "Published as Live (Under Active Development) with multi-role rental & ledger features.",
+    actionNeeded: "Upload updated Dwellingly-branded header screenshots once rebrand screens are captured.",
   },
   {
-    topic: "Datamesolution User Count (15,000+ vs 2,000+ vs 12,000+)",
-    sourcesFound:
-      "AI CV, MTN CV & Master Prompt cite 15,000+ users; Technical CV summary says 2,000+ while experience says 15,000+; Old Site said 12,000+ & 50K monthly txns.",
-    currentDisplay: "Displayed as 15,000+ users (latest CVs); 50K monthly txns omitted per Part 3.",
-    actionNeeded: "Verify exact registered user count & active transaction period from your admin database.",
+    topic: "Jambyte, Datamesolution Finance & BizMIO Live Interfaces",
+    tier: "Independently Verified",
+    sourcesFound: "16 real application screenshots attached and mapped across all 3 live products.",
+    currentDisplay: "Displayed in verified project galleries with zoomable lightbox inspection.",
+    actionNeeded: "Add additional mobile views or GitHub repo links when ready.",
   },
   {
-    topic: "Nigeria Tech Expo Year (2021 vs 2023)",
-    sourcesFound: "AI, Technical & MTN CVs list 'Tech EXPO 2021 – Top 10 Team'; IT CV lists 'Nigeria Tech Expo Finalist (2023)'.",
-    currentDisplay: "Noted as '2021 / 2023 (Verify Year)'",
-    actionNeeded: "Confirm whether you participated once or twice and exact certificate year.",
+    topic: "Datamesolution Technologies Growth & Tech Expo 2023",
+    tier: "User-Confirmed",
+    sourcesFound: "User-confirmed: 13,840 users (Dec 2026; 5,000 in 2023 → 10,000 in 2025), 1,000+ separate Play Store downloads, FUTA Tech Expo 2023.",
+    currentDisplay: "Displayed separately on homepage stats, experience, and CV without combining metrics.",
+    actionNeeded: "Upload side-by-side screenshots of datamesolution.com and datamesolution.ng.",
   },
   {
-    topic: "Federal Scholarship Dates (2022–2023 vs 2020–2024)",
-    sourcesFound: "Uploaded CVs list 2022–2023; Master Prompt lists 2020–2024.",
-    currentDisplay: "Displayed as 2022–2023 per uploaded CV PDFs.",
-    actionNeeded: "Confirm exact award disbursement years.",
+    topic: "M.Tech MAS Framework Abstract Metrics & 4 Academic Research Papers",
+    tier: "Extracted from Research Document",
+    sourcesFound: "4 verified academic records added (Lassa Fever Dec 2023, MAS June 2026, DB Optimization Mar 2026, IoT Air Pollution Feb 2026).",
+    currentDisplay: "MAS figures (23.4% water, 19.7% fertilizer, 14.2% yield) explicitly attributed to supplied abstract; term papers marked as proposed/secondary.",
+    actionNeeded: "Verify MAS experimental figures against full thesis PDF and paste Google Drive links for all 4 papers.",
   },
   {
-    topic: "City Location (Ado-Ekiti vs Lagos)",
-    sourcesFound: "AI, Technical & MTN CVs list Ado-Ekiti, Ekiti State; IT CV lists Lagos, Nigeria.",
-    currentDisplay: "Displayed as Ado-Ekiti, Ekiti State, Nigeria.",
-    actionNeeded: "Update to preferred target job market city or 'Open to Relocation (Lagos / Remote)'.",
+    topic: "Dwellingly Developing Modules, UX Prototype Screens & Certificate Scans",
+    tier: "Under Active Development",
+    sourcesFound: "Dwellingly Paystack/AI/community expansion, MentorGrid, SkillPath AI, and UX prototype screens.",
+    currentDisplay: "Honest separation between implemented UI and active development/conceptual items.",
+    actionNeeded: "Upload actual certificate images in Admin → Certifications and UX prototype screenshots in Media Manager.",
   },
   {
-    topic: "Pending Details & Unverified Items",
-    sourcesFound:
-      "Talent Nation fellowship exact dates; Self-Healing description; Google Cloud / KCNA / LFS158 progress; M.Tech thesis supervisor & exact enrollment years.",
-    currentDisplay: "Marked honestly as in-progress or pending rather than fabricated.",
-    actionNeeded: "Supply exact dates/links in src/data/portfolioData.ts when ready.",
+    topic: "Google Drive Research Links & Draft Population Anomaly Study",
+    tier: "Awaiting Evidence",
+    sourcesFound: "Google Drive fields currently blank for the 4 published research items; Population study kept Draft/Private.",
+    currentDisplay: "No fabricated Drive URLs; Drive button activates automatically once real links are pasted.",
+    actionNeeded: "Paste verified Google Drive URLs in Admin → Research & Insights.",
   },
 ];
 
 export const RECOMMENDED_ROADMAP: RecommendedProject[] = [
   {
-    title: "1. Jambyte Live Interactive Demo + Technical Post-Mortem",
+    title: "1. Upload Real Screenshots Across All 6 Live & 4 UX Projects",
     priority: "Immediate Priority",
     whyItMatters:
-      "Right now Jambyte is your flagship EdTech+AI story, but recruiters need a clickable live URL and a public GitHub repo showing clean React/TypeScript CBT state and grounded AI tutor API calls.",
-    skillsDemonstrated: ["React + TypeScript", "REST API Integration", "Accessible CBT UI", "Prompt Grounding"],
+      "Recruiters and design leads judge visual craft immediately. Replacing conceptual previews with real Jambyte, Datamesolution (.com & .ng), Finance, BizMIO, DreamFund, and PiggyVest screens multiplies credibility.",
+    skillsDemonstrated: ["Visual Proof", "UI/UX Polish", "Before/After Comparisons"],
     careerTarget: "Frontend Engineering",
   },
   {
-    title: "2. Python + FastAPI Document / Syllabus RAG Assistant",
+    title: "2. Attach Google Drive Links & Public GitHub Repos",
     priority: "Immediate Priority",
     whyItMatters:
-      "Pairs directly with your SkillPath AI and Jambyte stack. Demonstrates real Python backend engineering, vector/hybrid retrieval over Nigerian curriculum PDFs, and citation-backed answers.",
-    skillsDemonstrated: ["Python & FastAPI", "RAG Architecture", "PostgreSQL / pgvector", "Evaluation Discipline"],
+      "Turns Academic Research cards and Jambyte/MentorGrid into inspectable, verifiable artifacts.",
+    skillsDemonstrated: ["Technical Writing", "Research Rigor", "Clean Code"],
     careerTarget: "AI Engineering",
   },
   {
-    title: "3. Datamesolution Analytics & Reconciliation Dashboard (Sanitized Demo)",
+    title: "3. Python + FastAPI Document / Syllabus RAG Service",
     priority: "Next Milestone",
     whyItMatters:
-      "Proves frontend data visualization mastery (charts, filterable tables, tabular numbers, loading/empty states) grounded in your real-world digital commerce domain.",
-    skillsDemonstrated: ["Data Visualization", "Complex State Filtering", "Tabular Typography", "Product Thinking"],
-    careerTarget: "Frontend Engineering",
+      "Directly strengthens AI Engineering readiness by pairing your Jambyte / SkillPath vision with real Python retrieval pipelines.",
+    skillsDemonstrated: ["Python & FastAPI", "RAG Grounding", "Evaluation"],
+    careerTarget: "AI Engineering",
   },
   {
-    title: "4. FAO-56 Precision Crop Multi-Agent Notebook & API",
+    title: "4. Predictive Anomaly Detection Prototype (Lassa / Infrastructure)",
     priority: "Capstone",
     whyItMatters:
-      "Turns your M.Tech research into an inspectable GitHub repository with reproducible Python simulations, open soil/weather API ingestion, and clear architectural diagrams.",
-    skillsDemonstrated: ["Agentic Workflows", "Scientific Python", "Domain Modeling", "Technical Writing"],
+      "Directly validates the postgraduate research vision outlined in your Statement of Purpose.",
+    skillsDemonstrated: ["Statistical Modeling", "Time-Series Anomaly Detection", "Data Viz"],
     careerTarget: "AI Engineering",
   },
 ];

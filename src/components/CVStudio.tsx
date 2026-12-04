@@ -11,38 +11,39 @@ import {
   SKILL_GROUPS,
 } from "../data/portfolioData";
 
+import type { CertificationItem, ProjectCaseStudy } from "../types/portfolio";
+
 interface CVStudioProps {
   onBackToPortfolio: () => void;
+  projects?: ProjectCaseStudy[];
+  certifications?: CertificationItem[];
 }
 
 type CVVersion = "ats" | "visual";
 type CVTrack = "frontend" | "ai";
 
-export default function CVStudio({ onBackToPortfolio }: CVStudioProps) {
+export default function CVStudio({
+  onBackToPortfolio,
+  projects = CASE_STUDIES,
+  certifications = CERTIFICATIONS,
+}: CVStudioProps) {
   const [version, setVersion] = useState<CVVersion>("visual");
   const [track, setTrack] = useState<CVTrack>("frontend");
 
   const profileSummary =
     track === "frontend"
-      ? "Computer Science graduate (4.32/5.00 CGPA, B.Tech) and M.Tech Information Technology researcher with 4+ years of digital product leadership and practical frontend instruction. Experienced in translating user-centered UI/UX designs into responsive web interfaces (HTML5, CSS3, JavaScript, React, Tailwind CSS), leading Datamesolution Technologies (15,000+ users), and mentoring 100+ aspiring developers and 3MTT fellows at Kinplus Technologies."
-      : "Computer Science graduate (4.32/5.00 CGPA) and M.Tech Information Technology candidate researching multi-agent AI systems for precision agriculture (FAO-56). Combines Python programming, LLM API experimentation (Gemini, Groq, OpenRouter), and real-world product leadership (Datamesolution Technologies, Jambyte, SkillPath AI) to build grounded, user-centered intelligent software.";
+      ? "Computer Science graduate (4.32/5.00 CGPA, B.Tech) and M.Tech Information Technology candidate with 4+ years of digital product leadership and practical frontend instruction. Experienced in translating user-centered UI/UX designs into responsive web interfaces (HTML5, CSS3, JavaScript, React, Tailwind CSS), leading Datamesolution Technologies (13,840 users as of December 2026 alongside 1,000+ separate Google Play Store downloads), shipping Jambyte, BizMIO, and Dwellingly, and mentoring 100+ aspiring developers and 3MTT fellows at Kinplus Technologies."
+      : "Computer Science graduate (4.32/5.00 CGPA) and M.Tech Information Technology candidate researching multi-agent AI systems for precision crop management in Southwestern Nigeria. Combines Python programming, LLM API experimentation (Gemini, Groq, OpenRouter), and real-world product leadership (Datamesolution Technologies, Jambyte, Datamesolution Finance, BizMIO, Dwellingly, SkillPath AI) to build grounded, user-centered software.";
+
+  const pickProjects = (ids: string[]) =>
+    ids
+      .map((id) => projects.find((p) => p.id === id))
+      .filter((p): p is ProjectCaseStudy => Boolean(p));
 
   const orderedProjects =
     track === "ai"
-      ? [
-          CASE_STUDIES[0], // Jambyte
-          CASE_STUDIES[3], // SkillPath AI
-          CASE_STUDIES[2], // Datamesolution Finance
-          CASE_STUDIES[1], // Datamesolution Technologies
-          CASE_STUDIES[4], // ActionAI
-        ]
-      : [
-          CASE_STUDIES[1], // Datamesolution Technologies
-          CASE_STUDIES[0], // Jambyte
-          CASE_STUDIES[5], // BizMIO
-          CASE_STUDIES[2], // Datamesolution Finance
-          CASE_STUDIES[3], // SkillPath AI
-        ];
+      ? pickProjects(["jambyte", "skillpath-ai", "datamesolution-finance", "dwellingly", "datamesolution-tech"])
+      : pickProjects(["datamesolution-tech", "jambyte", "bizmio", "dwellingly", "datamesolution-finance"]);
 
   const handlePrintPDF = () => {
     window.print();
@@ -81,7 +82,7 @@ export default function CVStudio({ onBackToPortfolio }: CVStudioProps) {
       ),
       "",
       "CERTIFICATIONS",
-      ...CERTIFICATIONS.map(
+      ...certifications.map(
         (c) => `- ${c.title} — ${c.issuer} (${c.year}, ${c.status})`
       ),
     ];
@@ -297,7 +298,7 @@ export default function CVStudio({ onBackToPortfolio }: CVStudioProps) {
                 Certifications &amp; Honours
               </h2>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 list-disc pl-5 text-[#1F2937]">
-                {CERTIFICATIONS.map((c) => (
+                {certifications.map((c) => (
                   <li key={c.id}>
                     {c.title} — {c.issuer} ({c.year}, {c.status})
                   </li>
@@ -475,7 +476,7 @@ export default function CVStudio({ onBackToPortfolio }: CVStudioProps) {
                   Certifications &amp; Ongoing Study
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-[11px] text-[#374151]">
-                  {CERTIFICATIONS.map((c) => (
+                  {certifications.map((c) => (
                     <div key={c.id}>
                       <span className="font-semibold text-[#111315]">{c.title}</span> — {c.issuer} (
                       {c.year} · {c.status})

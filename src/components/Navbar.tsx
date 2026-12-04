@@ -1,14 +1,17 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 
-export type AppView = "portfolio" | "cv";
+export type AppView = "portfolio" | "cv" | "admin";
 
 interface NavbarProps {
   activeView: AppView;
   onNavigateView: (view: AppView, sectionId?: string) => void;
 }
 
-export default function Navbar({ activeView, onNavigateView }: NavbarProps) {
+export default function Navbar({
+  activeView,
+  onNavigateView,
+}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleLinkClick = (view: AppView, sectionId?: string) => {
@@ -35,17 +38,17 @@ export default function Navbar({ activeView, onNavigateView }: NavbarProps) {
         >
           <button
             type="button"
-            onClick={() => handleLinkClick("portfolio", "about")}
-            className="hover:text-[#111315] dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            About
-          </button>
-          <button
-            type="button"
             onClick={() => handleLinkClick("portfolio", "projects")}
             className="hover:text-[#111315] dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             Projects
+          </button>
+          <button
+            type="button"
+            onClick={() => handleLinkClick("portfolio", "research")}
+            className="hover:text-[#111315] dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            Research
           </button>
           <button
             type="button"
@@ -59,7 +62,7 @@ export default function Navbar({ activeView, onNavigateView }: NavbarProps) {
             onClick={() => handleLinkClick("portfolio", "skills")}
             className="hover:text-[#111315] dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Skills
+            Skills &amp; Credentials
           </button>
           <button
             type="button"
@@ -101,31 +104,31 @@ export default function Navbar({ activeView, onNavigateView }: NavbarProps) {
         <div className="md:hidden border-t border-stone-200 dark:border-zinc-800 bg-[#FAF8F5] dark:bg-[#090B0E] px-6 py-4 space-y-2">
           <button
             type="button"
-            onClick={() => handleLinkClick("portfolio", "about")}
-            className="block w-full text-left py-2.5 text-sm font-medium text-[#111315] dark:text-zinc-200"
-          >
-            About
-          </button>
-          <button
-            type="button"
             onClick={() => handleLinkClick("portfolio", "projects")}
             className="block w-full text-left py-2.5 text-sm font-medium text-[#111315] dark:text-zinc-200"
           >
-            Projects
+            Projects &amp; Case Studies
+          </button>
+          <button
+            type="button"
+            onClick={() => handleLinkClick("portfolio", "research")}
+            className="block w-full text-left py-2.5 text-sm font-medium text-[#111315] dark:text-zinc-200"
+          >
+            Academic Research
           </button>
           <button
             type="button"
             onClick={() => handleLinkClick("portfolio", "experience")}
             className="block w-full text-left py-2.5 text-sm font-medium text-[#111315] dark:text-zinc-200"
           >
-            Experience
+            Experience &amp; Skills
           </button>
           <button
             type="button"
             onClick={() => handleLinkClick("portfolio", "skills")}
             className="block w-full text-left py-2.5 text-sm font-medium text-[#111315] dark:text-zinc-200"
           >
-            Skills
+            Skills &amp; Credentials
           </button>
           <button
             type="button"

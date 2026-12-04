@@ -1,20 +1,47 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2, Clock, Award, GraduationCap } from "lucide-react";
+import {
+  Award,
+  CheckCircle2,
+  Clock,
+  ExternalLink,
+  GraduationCap,
+  Image as ImageIcon,
+  Maximize2,
+  X,
+} from "lucide-react";
 import {
   ACHIEVEMENTS,
   CERTIFICATIONS,
   EDUCATION,
   SKILL_GROUPS,
 } from "../data/portfolioData";
+import { sanitizeSafeHref, sanitizeSafeImageSrc } from "../lib/urlSafety";
+import type { CertificationItem } from "../types/portfolio";
 
-export default function SkillsEducationSection() {
+interface SkillsEducationSectionProps {
+  certifications?: CertificationItem[];
+}
+
+export default function SkillsEducationSection({
+  certifications = CERTIFICATIONS,
+}: SkillsEducationSectionProps) {
   const [certFilter, setCertFilter] = useState<"All" | "Completed" | "In Progress">("All");
+  const [zoomCert, setZoomCert] = useState<CertificationItem | null>(null);
+
+  useEffect(() => {
+    if (!zoomCert) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setZoomCert(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [zoomCert]);
 
   const visibleCerts =
     certFilter === "All"
-      ? CERTIFICATIONS
-      : CERTIFICATIONS.filter((c) => c.status === certFilter);
+      ? certifications
+      : certifications.filter((c) => c.status === certFilter);
 
   return (
     <section
@@ -161,12 +188,12 @@ export default function SkillsEducationSection() {
           </div>
         </div>
 
-        {/* Part C: Certifications (Completed vs In Progress) */}
+        {/* Part C: Visual Certifications Gallery */}
         <div className="pt-12 border-t border-stone-200 dark:border-zinc-800">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <p className="font-mono-nums text-xs font-semibold tracking-wider text-[#1D4ED8] dark:text-blue-400 mb-1">
-                Verified Training Records
+                Visual Credentials &amp; Training Gallery
               </p>
               <h3 className="font-display text-2xl font-bold text-[#111315] dark:text-white">
                 Certifications &amp; Technical Programs
@@ -191,41 +218,156 @@ export default function SkillsEducationSection() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {visibleCerts.map((cert) => (
-              <div
-                key={cert.id}
-                className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#11141A] flex flex-col justify-between gap-3"
-              >
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono-nums text-[#525866] dark:text-zinc-400">
-                    <span>{cert.domain}</span>
-                    <span>{cert.year}</span>
-                  </div>
-                  <h4 className="font-display text-sm font-bold text-[#111315] dark:text-white leading-snug">
-                    {cert.title}
-                  </h4>
-                  <p className="text-xs text-[#525866] dark:text-zinc-300">{cert.issuer}</p>
-                </div>
-
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold">
-                  {cert.status === "Completed" ? (
-                    <>
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
-                      <span className="text-emerald-700 dark:text-emerald-400">Completed</span>
-                    </>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {visibleCerts.map((cert) => {
+              const safeImg = sanitizeSafeImageSrc(cert.imageUrl);
+              const safeCredential = sanitizeSafeHref(cert.credentialUrl);
+              return (
+                <article
+                  key={cert.id}
+                  className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#11141A] overflow-hidden flex flex-col justify-between"
+                >
+                  {/* Visual Certificate Frame */}
+                  {safeImg ? (
+                    <button
+                      type="button"
+                      onClick={() => setZoomCert(cert)}
+                      aria-label={`Inspect ${cert.title} certificate`}
+                      className="group relative aspect-[16/10] w-full overflow-hidden bg-stone-100 dark:bg-zinc-900 border-b border-stone-200 dark:border-zinc-800 cursor-pointer"
+                    >
+                      <img
+                        src={safeImg}
+                        alt={`${cert.title} certificate issued by ${cert.issuer}`}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300"
+                      />
+                      <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-medium">
+                        <Maximize2 className="w-3 h-3" />
+                        <span>View Scan</span>
+                      </span>
+                    </button>
                   ) : (
-                    <>
-                      <Clock className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
-                      <span className="text-amber-700 dark:text-amber-400">In Progress</span>
-                    </>
+                    <div className="aspect-[16/10] w-full bg-[#F3F1EC] dark:bg-[#0D1015] border-b border-stone-200 dark:border-zinc-800 p-5 flex flex-col justify-between">
+                      <div className="flex items-center justify-between text-[11px] font-mono-nums text-[#525866] dark:text-zinc-400">
+                        <span>{cert.issuer}</span>
+                        <span>{cert.year}</span>
+                      </div>
+                      <div className="space-y-1">
+                        <div className="inline-flex items-center gap-1.5 text-[11px] font-mono-nums text-[#1D4ED8] dark:text-blue-400">
+                          <ImageIcon className="w-3.5 h-3.5" />
+                          <span>Verified Credential Record</span>
+                        </div>
+                        <div className="font-display text-base font-bold text-[#111315] dark:text-white leading-snug">
+                          {cert.title}
+                        </div>
+                      </div>
+                      <div className="text-[11px] text-[#525866] dark:text-zinc-400">
+                        {cert.status === "Completed"
+                          ? "Certificate scan can be uploaded & updated in Admin Studio"
+                          : "Coursework currently in progress"}
+                      </div>
+                    </div>
                   )}
-                </div>
-              </div>
-            ))}
+
+                  <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2 text-[11px] font-mono-nums text-[#525866] dark:text-zinc-400">
+                        <span>{cert.domain}</span>
+                        <span>{cert.year}</span>
+                      </div>
+                      <h4 className="font-display text-base font-bold text-[#111315] dark:text-white leading-snug">
+                        {cert.title}
+                      </h4>
+                      <p className="text-xs font-medium text-[#525866] dark:text-zinc-300">
+                        {cert.issuer}
+                      </p>
+                      {cert.description && (
+                        <p className="text-xs text-[#525866] dark:text-zinc-400 leading-relaxed pt-1">
+                          {cert.description}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="pt-3 border-t border-stone-200/80 dark:border-zinc-800 flex items-center justify-between gap-2">
+                      <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold">
+                        {cert.status === "Completed" ? (
+                          <>
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
+                            <span className="text-emerald-700 dark:text-emerald-400">Completed</span>
+                          </>
+                        ) : (
+                          <>
+                            <Clock className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
+                            <span className="text-amber-700 dark:text-amber-400">In Progress</span>
+                          </>
+                        )}
+                      </div>
+
+                      {safeCredential && (
+                        <a
+                          href={safeCredential}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D4ED8] dark:text-blue-400 hover:underline whitespace-nowrap"
+                        >
+                          <span>Verify</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>
+
+      {/* Certificate Image Lightbox Modal */}
+      {zoomCert && sanitizeSafeImageSrc(zoomCert.imageUrl) && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cert-zoom-title"
+          onClick={() => setZoomCert(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8 bg-black/75 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-4xl rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#11141A] overflow-hidden shadow-2xl"
+          >
+            <div className="flex items-center justify-between gap-4 p-4 border-b border-stone-200 dark:border-zinc-800">
+              <div>
+                <h4
+                  id="cert-zoom-title"
+                  className="font-display font-bold text-base text-[#111315] dark:text-white"
+                >
+                  {zoomCert.title}
+                </h4>
+                <p className="text-xs text-[#525866] dark:text-zinc-400">
+                  {zoomCert.issuer} · {zoomCert.year} · {zoomCert.status}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setZoomCert(null)}
+                aria-label="Close certificate preview"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-stone-200 dark:border-zinc-800 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="bg-stone-100 dark:bg-[#090B0E] p-4 flex items-center justify-center max-h-[78vh] overflow-auto">
+              <img
+                src={sanitizeSafeImageSrc(zoomCert.imageUrl) || ""}
+                alt={zoomCert.title}
+                referrerPolicy="no-referrer"
+                className="max-h-[70vh] w-auto object-contain rounded-lg"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
